@@ -1,0 +1,2425 @@
+
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XAZINOFF — Михаил Зиновкин | Авторские стихи и музыка</title>
+    <meta name="description" content="XAZINOFF (Михаил Зиновкин) — авторские стихи и музыка. 50 треков и 46 полных стихотворений на сайте. Более 200 оригинальных текстов на 5 языках (RU / EN / ES / DE / FR).">
+    <meta name="theme-color" content="#0b0f19">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://xazinoffmusic-rgb.github.io/xazinoff-site/">
+    <meta property="og:title" content="XAZINOFF — Михаил Зиновкин | Авторские стихи и музыка">
+    <meta property="og:description" content="Авторские стихи и музыка XAZINOFF. 50 треков и 46 полных стихотворений — живое слово в новом звучании.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23a78bfa'/%3E%3Cstop offset='100%25' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b0f19'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='32' fill='url(%23g)'%3EXZ%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #0b0f19;
+            --bg-elevated: #111827;
+            --bg-card: rgba(255, 255, 255, 0.045);
+            --bg-card-hover: rgba(255, 255, 255, 0.08);
+            --border-subtle: rgba(255, 255, 255, 0.1);
+            --border-strong: rgba(255, 255, 255, 0.2);
+            --text-primary: #f3f4f6;
+            --text-secondary: #d1d5db;
+            --text-muted: #9ca3af;
+            --text-dim: #6b7280;
+            --accent-pink: #ec4899;
+            --accent-pink-hover: #db2777;
+            --accent-pink-soft: #f472b6;
+            --accent-purple: #a78bfa;
+            --accent-blue: #3b82f6;
+            --accent-blue-hover: #2563eb;
+            --accent-emerald: #34d399;
+            --radius-lg: 1rem;
+            --radius-xl: 1.25rem;
+            --radius-full: 9999px;
+            --nav-height: 72px;
+            --poem-font-size: 1.4rem;
+            --shadow-pink: 0 10px 30px -8px rgba(236, 72, 153, 0.35);
+            --shadow-blue: 0 10px 30px -8px rgba(59, 130, 246, 0.35);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            font-size: 16px;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: var(--accent-pink);
+            color: #ffffff;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-elevated);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4b5563;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6b7280;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, input, select, textarea {
+            font: inherit;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--accent-purple);
+            outline-offset: 3px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 72rem;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        .container-form {
+            width: 100%;
+            max-width: 42rem;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        .glass {
+            background: var(--bg-card);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-subtle);
+            transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .glass-hover:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-strong);
+            transform: translateY(-2px);
+        }
+
+        .gradient-text {
+            background: linear-gradient(95deg, var(--accent-purple) 0%, #e879f9 48%, var(--accent-pink) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .serif {
+            font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+        }
+
+        section[id], header[id] {
+            scroll-margin-top: calc(var(--nav-height) + 12px);
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            background: rgba(11, 15, 25, 0.82);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-inner {
+            height: var(--nav-height);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .brand {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .brand-moon {
+            color: var(--accent-purple);
+            font-size: 1.05rem;
+        }
+
+        .nav-links {
+            display: none;
+            align-items: center;
+            gap: 1.75rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .nav-links a {
+            position: relative;
+            padding: 0.25rem 0;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #ffffff;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -4px;
+            height: 2px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, var(--accent-purple), var(--accent-pink));
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.25s ease;
+        }
+
+        .nav-links a.active::after,
+        .nav-links a:hover::after {
+            transform: scaleX(1);
+        }
+
+        .menu-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 0.625rem;
+            color: var(--text-secondary);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.04);
+            transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .menu-toggle:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.09);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .mobile-menu {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.28s ease;
+            background: rgba(11, 15, 25, 0.96);
+            border-bottom: 1px solid transparent;
+        }
+
+        .mobile-menu.open {
+            grid-template-rows: 1fr;
+            border-bottom-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .mobile-menu-inner {
+            overflow: hidden;
+        }
+
+        .mobile-menu-list {
+            display: flex;
+            flex-direction: column;
+            padding: 0.5rem 1.25rem 1.25rem;
+            gap: 0.25rem;
+        }
+
+        .mobile-menu-list a {
+            padding: 0.75rem;
+            border-radius: 0.625rem;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .mobile-menu-list a:hover,
+        .mobile-menu-list a.active {
+            background: rgba(255, 255, 255, 0.06);
+            color: #ffffff;
+        }
+
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+            }
+            .menu-toggle,
+            .mobile-menu {
+                display: none;
+            }
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: calc(var(--nav-height) + 3rem) 1.25rem 4rem;
+            background:
+                radial-gradient(ellipse 80% 55% at 50% 0%, rgba(139, 92, 246, 0.22), transparent 68%),
+                radial-gradient(ellipse 55% 45% at 80% 25%, rgba(236, 72, 153, 0.14), transparent 65%),
+                radial-gradient(ellipse 50% 40% at 15% 75%, rgba(59, 130, 246, 0.12), transparent 70%),
+                linear-gradient(180deg, #090d16 0%, #0e1424 55%, #0b0f19 100%);
+        }
+
+        .hero-bg-art {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.55;
+        }
+
+        .hero-glow {
+            position: absolute;
+            width: 34rem;
+            height: 34rem;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(167, 139, 250, 0.14) 0%, rgba(236, 72, 153, 0.06) 45%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -52%);
+            filter: blur(28px);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 52rem;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 1rem;
+            margin-bottom: 1.5rem;
+            border-radius: var(--radius-full);
+            border: 1px solid rgba(236, 72, 153, 0.3);
+            background: rgba(236, 72, 153, 0.08);
+            color: var(--accent-pink-soft);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.82rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-size: clamp(2.75rem, 8vw, 4.75rem);
+            font-weight: 700;
+            line-height: 1.08;
+            letter-spacing: -0.025em;
+            margin-bottom: 1.35rem;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+            color: var(--text-secondary);
+            max-width: 39rem;
+            margin: 0 auto 2.25rem;
+            font-weight: 400;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.9rem;
+            margin-bottom: 2.75rem;
+        }
+
+        @media (min-width: 640px) {
+            .hero-actions {
+                flex-direction: row;
+            }
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            padding: 0.85rem 1.9rem;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 0.96rem;
+            transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            min-width: 13rem;
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn-primary {
+            background: var(--accent-pink);
+            color: #ffffff;
+            box-shadow: var(--shadow-pink);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-pink-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 34px -8px rgba(236, 72, 153, 0.5);
+        }
+
+        .btn-blue {
+            background: var(--accent-blue);
+            color: #ffffff;
+            border-radius: 0.85rem;
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow-blue);
+            white-space: nowrap;
+        }
+
+        .btn-blue:hover {
+            background: var(--accent-blue-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 34px -8px rgba(59, 130, 246, 0.5);
+        }
+
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.06);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-glass:hover {
+            background: rgba(255, 255, 255, 0.13);
+            border-color: rgba(255, 255, 255, 0.28);
+            transform: translateY(-2px);
+        }
+
+        .social-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.9rem;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            padding: 0.65rem 1.2rem;
+            border-radius: var(--radius-full);
+            color: var(--text-secondary);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s ease, transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .social-link:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.09);
+        }
+
+        .social-link.sc:hover {
+            color: #ff7a33;
+            border-color: rgba(255, 85, 0, 0.45);
+        }
+
+        .social-link.tg:hover {
+            color: #38bdf8;
+            border-color: rgba(56, 189, 248, 0.45);
+        }
+
+        .social-link.mail:hover {
+            color: var(--accent-pink-soft);
+            border-color: rgba(236, 72, 153, 0.45);
+        }
+
+        .social-link svg {
+            width: 1.2rem;
+            height: 1.2rem;
+        }
+
+        /* Sections */
+        .section {
+            padding: 5.5rem 0;
+            position: relative;
+        }
+
+        .section-alt {
+            background: rgba(17, 24, 39, 0.52);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .section-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.65rem, 3.5vw, 2rem);
+            font-weight: 700;
+            padding-left: 1rem;
+            border-left: 4px solid var(--accent-pink);
+            line-height: 1.25;
+            color: #ffffff;
+        }
+
+        .section-title.accent-purple {
+            border-left-color: var(--accent-purple);
+        }
+
+        .section-title.accent-blue {
+            border-left-color: var(--accent-blue);
+        }
+
+        .section-title.accent-emerald {
+            border-left-color: var(--accent-emerald);
+        }
+
+        .section-link {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            transition: color 0.2s ease;
+        }
+
+        .section-link:hover {
+            color: var(--accent-pink-soft);
+        }
+
+        /* Music Player Deck */
+        .player-deck {
+            padding: 1.65rem;
+            border-radius: var(--radius-xl);
+            margin-bottom: 1.75rem;
+            border-color: rgba(236, 72, 153, 0.28);
+            background: linear-gradient(135deg, rgba(167, 139, 250, 0.09), rgba(236, 72, 153, 0.07), rgba(17, 24, 39, 0.72));
+        }
+
+        .deck-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .deck-track-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .deck-index {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.78rem;
+            color: var(--accent-pink-soft);
+            background: rgba(236, 72, 153, 0.14);
+            border: 1px solid rgba(236, 72, 153, 0.3);
+            padding: 0.18rem 0.55rem;
+            border-radius: var(--radius-full);
+        }
+
+        .deck-status {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .deck-title {
+            font-size: clamp(1.25rem, 3vw, 1.65rem);
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.25;
+        }
+
+        .deck-audio {
+            width: 100%;
+            height: 44px;
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .deck-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .deck-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.55rem;
+        }
+
+        .deck-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            padding: 0.55rem 1rem;
+            border-radius: 0.65rem;
+            font-size: 0.88rem;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .deck-btn:hover {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.26);
+            transform: translateY(-1px);
+        }
+
+        .deck-btn.play-all {
+            background: var(--accent-pink);
+            border-color: transparent;
+        }
+
+        .deck-btn.play-all:hover {
+            background: var(--accent-pink-hover);
+        }
+
+        /* Filter & Search Toolbar */
+        .toolbar {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .toolbar {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            max-width: 24rem;
+        }
+
+        .search-input {
+            width: 100%;
+            background: rgba(11, 15, 25, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: var(--radius-full);
+            padding: 0.62rem 1rem 0.62rem 2.5rem;
+            font-size: 0.92rem;
+            color: #ffffff;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-dim);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.18);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.9rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1rem;
+            height: 1rem;
+            color: var(--text-dim);
+            pointer-events: none;
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+
+        .filter-pill {
+            padding: 0.42rem 0.88rem;
+            border-radius: var(--radius-full);
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .filter-pill:hover {
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.22);
+        }
+
+        .filter-pill.active {
+            background: rgba(167, 139, 250, 0.2);
+            border-color: rgba(167, 139, 250, 0.55);
+            color: #ffffff;
+        }
+
+        .filter-pill.pink.active {
+            background: rgba(236, 72, 153, 0.2);
+            border-color: rgba(236, 72, 153, 0.55);
+            color: #ffffff;
+        }
+
+        /* Tracks Grid */
+        .tracks-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.9rem;
+        }
+
+        @media (min-width: 768px) {
+            .tracks-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .track-item {
+            padding: 1rem 1.15rem;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            gap: 0.95rem;
+            cursor: pointer;
+            text-align: left;
+            width: 100%;
+        }
+
+        .track-item.playing {
+            border-color: rgba(236, 72, 153, 0.6);
+            background: rgba(236, 72, 153, 0.1);
+            box-shadow: 0 0 0 1px rgba(236, 72, 153, 0.25);
+        }
+
+        .track-play-btn {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .track-item:hover .track-play-btn,
+        .track-item.playing .track-play-btn {
+            background: var(--accent-pink);
+            border-color: transparent;
+            transform: scale(1.05);
+        }
+
+        .track-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .track-name {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .track-sub {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 0.1rem;
+        }
+
+        .lang-tag {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.72rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 0.4rem;
+            background: rgba(167, 139, 250, 0.14);
+            border: 1px solid rgba(167, 139, 250, 0.28);
+            color: #ddd6fe;
+            flex-shrink: 0;
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 2.5rem 1.25rem;
+            color: var(--text-muted);
+            border-radius: var(--radius-lg);
+        }
+
+        /* Poems Grid */
+        .poems-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.35rem;
+        }
+
+        @media (min-width: 768px) {
+            .poems-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .poem-card {
+            padding: 1.65rem;
+            border-radius: var(--radius-xl);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.1rem;
+        }
+
+        .poem-card-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .poem-title {
+            font-size: 1.65rem;
+            font-weight: 600;
+            color: #ffffff;
+            line-height: 1.2;
+            transition: color 0.2s ease;
+        }
+
+        .poem-card:hover .poem-title {
+            color: var(--accent-purple);
+        }
+
+        .poem-cat {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            padding: 0.22rem 0.6rem;
+            border-radius: var(--radius-full);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .poem-excerpt {
+            font-size: 1.16rem;
+            line-height: 1.75;
+            color: var(--text-secondary);
+            white-space: pre-line;
+        }
+
+        .poem-card-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .poem-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--accent-purple);
+        }
+
+        .poem-cta span {
+            display: inline-block;
+            transition: transform 0.2s ease;
+        }
+
+        .poem-card:hover .poem-cta span {
+            transform: translateX(4px);
+        }
+
+        .poem-lines-count {
+            font-size: 0.76rem;
+            color: var(--text-dim);
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+
+        /* Artists / Collaboration */
+        .collab-card {
+            padding: 2.25rem;
+            border-radius: var(--radius-xl);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .collab-card {
+                flex-direction: row;
+                align-items: center;
+                padding: 2.5rem;
+            }
+        }
+
+        .collab-content {
+            max-width: 42rem;
+        }
+
+        .collab-title {
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.9rem;
+        }
+
+        .collab-text {
+            color: var(--text-secondary);
+            font-size: 1.02rem;
+            line-height: 1.7;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+            margin-top: 1.25rem;
+        }
+
+        .pill {
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 0.32rem 0.75rem;
+            border-radius: var(--radius-full);
+            background: rgba(59, 130, 246, 0.12);
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            color: #93c5fd;
+        }
+
+        .pill-lang {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.76rem;
+            padding: 0.26rem 0.65rem;
+            border-radius: var(--radius-full);
+            background: rgba(167, 139, 250, 0.12);
+            border: 1px solid rgba(167, 139, 250, 0.28);
+            color: #ddd6fe;
+        }
+
+        .collab-note {
+            margin-top: 1.25rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.75rem;
+            align-items: stretch;
+        }
+
+        @media (min-width: 900px) {
+            .about-grid {
+                grid-template-columns: 1.55fr 1fr;
+            }
+        }
+
+        .about-bio {
+            padding: 2.25rem;
+            border-radius: var(--radius-xl);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+
+        .about-lead {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-monogram {
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 1rem;
+            background: linear-gradient(135deg, rgba(167, 139, 250, 0.22), rgba(236, 72, 153, 0.22));
+            border: 1px solid rgba(167, 139, 250, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: 0.05em;
+            color: #ffffff;
+            flex-shrink: 0;
+        }
+
+        .about-name {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+
+        .about-handle {
+            font-size: 0.85rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            color: var(--accent-purple);
+            letter-spacing: 0.08em;
+        }
+
+        .about-epigraph {
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.2rem;
+            border-left: 3px solid var(--accent-purple);
+            background: rgba(167, 139, 250, 0.07);
+            border-radius: 0 0.75rem 0.75rem 0;
+            font-size: 1.22rem;
+            font-style: italic;
+            color: #ede9fe;
+            line-height: 1.65;
+        }
+
+        .about-epigraph cite {
+            display: block;
+            margin-top: 0.35rem;
+            font-size: 0.82rem;
+            font-style: normal;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-muted);
+        }
+
+        .about-text {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.75;
+        }
+
+        .about-text + .about-text {
+            margin-top: 0.9rem;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .stat-card {
+            padding: 1.35rem 1.5rem;
+            border-radius: var(--radius-lg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 0.35rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Contact Form */
+        .contact-heading {
+            font-size: clamp(1.75rem, 3.8vw, 2.15rem);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 2.25rem;
+            color: #ffffff;
+        }
+
+        .contact-card {
+            padding: 2rem;
+            border-radius: var(--radius-xl);
+        }
+
+        @media (min-width: 640px) {
+            .contact-card {
+                padding: 2.25rem;
+            }
+        }
+
+        .form-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+        }
+
+        .form-control {
+            width: 100%;
+            background: rgba(11, 15, 25, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 0.7rem;
+            padding: 0.82rem 0.95rem;
+            color: #ffffff;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-control::placeholder {
+            color: #6b7280;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-pink);
+            box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.18);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 7rem;
+        }
+
+        .form-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            padding-top: 0.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .form-actions {
+                flex-direction: row;
+            }
+        }
+
+        .form-btn {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            padding: 0.85rem 1.2rem;
+            border-radius: 0.7rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .form-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .form-btn-copy {
+            background: #374151;
+            color: #ffffff;
+        }
+
+        .form-btn-copy:hover {
+            background: #4b5563;
+        }
+
+        .form-btn-mail {
+            background: var(--accent-pink);
+            color: #ffffff;
+        }
+
+        .form-btn-mail:hover {
+            background: var(--accent-pink-hover);
+        }
+
+        .contact-direct {
+            margin-top: 1.4rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .contact-direct-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1.1rem;
+        }
+
+        .contact-direct-links a {
+            color: var(--accent-purple);
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .contact-direct-links a:hover {
+            color: #ffffff;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 2.25rem 1.25rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-dim);
+            font-size: 0.88rem;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.9rem;
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .footer-inner {
+                flex-direction: row;
+                text-align: left;
+            }
+        }
+
+        .footer-links {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: #ffffff;
+        }
+
+        /* Poem Reader Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(5, 8, 15, 0.84);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+
+        .modal-backdrop.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-panel {
+            width: 100%;
+            max-width: 44rem;
+            max-height: 88vh;
+            display: flex;
+            flex-direction: column;
+            background: #111827;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: var(--radius-xl);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.65);
+            transform: translateY(12px) scale(0.98);
+            transition: transform 0.25s ease;
+            overflow: hidden;
+        }
+
+        .modal-backdrop.open .modal-panel {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1.5rem 1.75rem 1.15rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #ffffff;
+            line-height: 1.15;
+        }
+
+        .modal-author {
+            font-size: 0.84rem;
+            color: var(--accent-purple);
+            margin-top: 0.3rem;
+        }
+
+        .modal-tools {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            flex-shrink: 0;
+        }
+
+        .modal-icon-btn {
+            min-width: 2.2rem;
+            height: 2.2rem;
+            padding: 0 0.5rem;
+            border-radius: 0.55rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.04);
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .modal-icon-btn:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.11);
+        }
+
+        .modal-body-scroll {
+            padding: 1.6rem 1.75rem;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .modal-verse {
+            font-size: var(--poem-font-size);
+            line-height: 1.9;
+            color: #f3f4f6;
+            white-space: pre-line;
+        }
+
+        .modal-footer {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 1rem 1.75rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.09);
+            background: rgba(11, 15, 25, 0.55);
+        }
+
+        .modal-nav {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .modal-pos {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            padding: 0 0.35rem;
+        }
+
+        .btn-small {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.52rem 0.95rem;
+            border-radius: 0.6rem;
+            font-size: 0.86rem;
+            font-weight: 500;
+            background: rgba(167, 139, 250, 0.15);
+            border: 1px solid rgba(167, 139, 250, 0.32);
+            color: #ddd6fe;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-small:hover {
+            background: rgba(167, 139, 250, 0.26);
+            border-color: rgba(167, 139, 250, 0.52);
+            color: #ffffff;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            right: 1.25rem;
+            bottom: 1.25rem;
+            z-index: 120;
+            max-width: 22rem;
+            padding: 0.85rem 1.15rem;
+            border-radius: 0.8rem;
+            background: #1f2937;
+            border: 1px solid rgba(167, 139, 250, 0.4);
+            color: #ffffff;
+            font-size: 0.9rem;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transform: translateY(12px);
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Back to top */
+        .back-to-top {
+            position: fixed;
+            right: 1.25rem;
+            bottom: 4.75rem;
+            z-index: 40;
+            width: 2.75rem;
+            height: 2.75rem;
+            border-radius: 50%;
+            background: rgba(17, 24, 39, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: var(--text-secondary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(8px);
+            transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            color: #ffffff;
+            border-color: var(--accent-purple);
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar" aria-label="Основная навигация">
+        <div class="container nav-inner">
+            <a href="#top" class="brand">
+                <span class="brand-moon" aria-hidden="true">☾</span>
+                XAZINOFF
+            </a>
+
+            <div class="nav-links" id="desktopNav">
+                <a href="#music">Музыка</a>
+                <a href="#poems">Стихи</a>
+                <a href="#artists">Для артистов</a>
+                <a href="#about">Об авторе</a>
+                <a href="#contacts">Контакты</a>
+            </div>
+
+            <button
+                type="button"
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Открыть меню"
+                aria-expanded="false"
+                aria-controls="mobileMenu"
+            >
+                <svg id="menuIconOpen" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 7h16M4 12h16M4 17h16"/>
+                </svg>
+                <svg id="menuIconClose" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true" style="display:none;">
+                    <path d="M6 6l12 12M18 6l-12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="mobile-menu-inner">
+                <div class="mobile-menu-list">
+                    <a href="#music">01 · Музыка</a>
+                    <a href="#poems">02 · Стихи</a>
+                    <a href="#artists">03 · Для артистов</a>
+                    <a href="#about">04 · Об авторе</a>
+                    <a href="#contacts">05 · Контакты</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Герой -->
+    <header id="top" class="hero">
+        <svg class="hero-bg-art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+                <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#e9d5ff" stop-opacity="0.22"/>
+                    <stop offset="55%" stop-color="#a78bfa" stop-opacity="0.06"/>
+                    <stop offset="100%" stop-color="#0b0f19" stop-opacity="0"/>
+                </radialGradient>
+            </defs>
+            <circle cx="1160" cy="190" r="190" fill="url(#moonGlow)"/>
+            <g fill="#ffffff" opacity="0.55">
+                <circle cx="140" cy="160" r="1.4"/>
+                <circle cx="290" cy="240" r="1"/>
+                <circle cx="420" cy="120" r="1.6"/>
+                <circle cx="610" cy="185" r="1.1"/>
+                <circle cx="780" cy="130" r="1.3"/>
+                <circle cx="960" cy="215" r="1"/>
+                <circle cx="1090" cy="110" r="1.5"/>
+                <circle cx="1280" cy="280" r="1.2"/>
+                <circle cx="195" cy="490" r="1"/>
+                <circle cx="355" cy="640" r="1.3"/>
+                <circle cx="1240" cy="540" r="1.1"/>
+                <circle cx="1040" cy="670" r="1.4"/>
+                <circle cx="520" cy="760" r="1"/>
+                <circle cx="880" cy="790" r="1.2"/>
+            </g>
+        </svg>
+        <div class="hero-glow" aria-hidden="true"></div>
+
+        <div class="hero-content">
+            <p class="hero-badge">☾ Ночь · RU / EN / ES / DE / FR</p>
+            <h1 class="hero-title gradient-text">Михаил Зиновкин</h1>
+            <p class="hero-subtitle">Авторские стихи и нейросетевая музыка XAZINOFF. Живое слово в новом звучании.</p>
+
+            <div class="hero-actions">
+                <a href="#music" class="btn btn-primary">▶ Слушать треки (50)</a>
+                <a href="#poems" class="btn btn-glass">Читать стихи (46)</a>
+            </div>
+
+            <!-- Соцсети -->
+            <div class="social-row">
+                <a href="https://soundcloud.com/xazinoff" target="_blank" rel="noopener noreferrer" class="social-link sc" title="SoundCloud">
+                    <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="1" y="12" width="1.25" height="5" rx="0.62"/>
+                        <rect x="3" y="10.2" width="1.25" height="6.8" rx="0.62"/>
+                        <rect x="5" y="8.6" width="1.25" height="8.4" rx="0.62"/>
+                        <rect x="7" y="7.4" width="1.25" height="9.6" rx="0.62"/>
+                        <rect x="9" y="6.6" width="1.25" height="10.4" rx="0.62"/>
+                        <path d="M11 6.05V17h8.4a3.1 3.1 0 0 0 .5-6.15A5.35 5.35 0 0 0 11 6.05z"/>
+                    </svg>
+                    SoundCloud
+                </a>
+                <a href="https://t.me/xazinoff" target="_blank" rel="noopener noreferrer" class="social-link tg" title="Telegram">
+                    <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.461-1.901-.903-1.056-.692-1.653-1.123-2.678-1.799-1.185-.781-.417-1.21.258-1.911.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.139-5.062 3.345-.479.329-.913.489-1.302.481-.428-.008-1.252-.241-1.865-.442-.751-.244-1.349-.374-1.297-.789.027-.216.324-.437.893-.663 3.498-1.524 5.831-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.477-1.635.099-.002.321.023.465.141.119.098.152.228.166.319.016.101.017.205.011.319z"/>
+                    </svg>
+                    Telegram
+                </a>
+                <a href="mailto:xazinoff.music@gmail.com" class="social-link mail" title="Email">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                    Почта
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Музыка -->
+        <section id="music" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">01 · Музыка (50 треков)</h2>
+                    <a href="https://soundcloud.com/xazinoff/tracks" target="_blank" rel="noopener noreferrer" class="section-link">
+                        Новые релизы на SoundCloud <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+
+                <!-- Единый плеер -->
+                <div class="glass player-deck" id="playerDeck">
+                    <div class="deck-top">
+                        <div>
+                            <div class="deck-track-meta">
+                                <span class="deck-index" id="deckIndex">01 / 50</span>
+                                <span class="lang-tag" id="deckLang">RU</span>
+                                <span class="deck-status" id="deckStatus">Выбери любой трек ниже или нажми «Слушать»</span>
+                            </div>
+                            <h3 class="deck-title" id="deckTitle">...</h3>
+                        </div>
+                        <a id="deckDriveLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-small">
+                            Открыть в Google Drive ↗
+                        </a>
+                    </div>
+
+                    <audio id="mainAudio" controls preload="none" class="deck-audio">
+                        Ваш браузер не поддерживает аудио.
+                    </audio>
+
+                    <div class="deck-controls">
+                        <div class="deck-buttons">
+                            <button type="button" class="deck-btn" id="prevTrackBtn">← Предыдущий</button>
+                            <button type="button" class="deck-btn play-all" id="playToggleBtn">▶ Слушать</button>
+                            <button type="button" class="deck-btn" id="nextTrackBtn">Следующий →</button>
+                        </div>
+                        <a href="#contacts" onclick="requestCurrentTrack()" class="section-link">
+                            Написать об этом треке →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Поиск и фильтр по языку -->
+                <div class="toolbar">
+                    <div class="search-box">
+                        <svg class="search-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"/>
+                            <path stroke-linecap="round" d="M20 20l-3.5-3.5"/>
+                        </svg>
+                        <input type="search" id="trackSearch" class="search-input" placeholder="Поиск по названию трека..." aria-label="Поиск по названию трека">
+                    </div>
+                    <div class="filter-pills" id="trackLangFilters" aria-label="Фильтр треков по языку"></div>
+                </div>
+
+                <div class="tracks-grid" id="tracksGrid"></div>
+            </div>
+        </section>
+
+        <!-- Поэзия -->
+        <section id="poems" class="section section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title accent-purple">02 · Поэзия (46 стихотворений)</h2>
+                    <span class="section-link">Нажми на любое стихотворение, чтобы открыть полный текст</span>
+                </div>
+
+                <!-- Поиск и фильтр по категориям -->
+                <div class="toolbar">
+                    <div class="search-box">
+                        <svg class="search-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"/>
+                            <path stroke-linecap="round" d="M20 20l-3.5-3.5"/>
+                        </svg>
+                        <input type="search" id="poemSearch" class="search-input" placeholder="Поиск по названию или строке..." aria-label="Поиск по стихам">
+                    </div>
+                    <div class="filter-pills" id="poemCatFilters" aria-label="Фильтр стихов по теме"></div>
+                </div>
+
+                <div class="poems-grid" id="poemsGrid"></div>
+            </div>
+        </section>
+
+        <!-- Для артистов -->
+        <section id="artists" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title accent-blue">03 · Сотрудничество</h2>
+                </div>
+
+                <div class="glass collab-card">
+                    <div class="collab-content">
+                        <h3 class="collab-title">Ищешь хитовый текст?</h3>
+                        <p class="collab-text">
+                            В архиве более 200+ оригинальных текстов на 5 языках.
+                            Лицензирование, эксклюзивные права или совместное творчество — обсуждаем индивидуально.
+                        </p>
+
+                        <div class="pill-row" aria-label="Форматы работы и языки">
+                            <span class="pill">Лицензирование</span>
+                            <span class="pill">Эксклюзивные права</span>
+                            <span class="pill">Совместное творчество</span>
+                            <span class="pill-lang">RU</span>
+                            <span class="pill-lang">EN</span>
+                            <span class="pill-lang">ES</span>
+                            <span class="pill-lang">DE</span>
+                            <span class="pill-lang">FR</span>
+                        </div>
+
+                        <p class="collab-note">
+                            ⚠️ Авторство сохраняется за Михаилом Зиновкиным. Передача прав только по договору.
+                        </p>
+                    </div>
+
+                    <a href="#contacts" onclick="selectTopic('Запрос прав на текст / демо')" class="btn btn-blue">
+                        Обсудить условия
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Об авторе -->
+        <section id="about" class="section section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title accent-emerald">04 · Об авторе</h2>
+                </div>
+
+                <div class="about-grid">
+                    <div class="glass about-bio">
+                        <div>
+                            <div class="about-lead">
+                                <div class="about-monogram" aria-hidden="true">XZ</div>
+                                <div>
+                                    <h3 class="about-name">Михаил Зиновкин</h3>
+                                    <p class="about-handle">XAZINOFF · RU / EN / ES / DE / FR</p>
+                                </div>
+                            </div>
+
+                            <blockquote class="serif about-epigraph">
+                                «Ты осталась в моих мыслях. В том, как я смотрю в окно.»
+                                <cite>— из стихотворения «Серый вечер»</cite>
+                            </blockquote>
+
+                            <p class="about-text">
+                                Пишу стихи и превращаю авторские тексты в полноценные музыкальные треки с помощью нейросетей. В архиве — более двухсот песен на русском, английском, испанском, немецком и французском языках: от тихой камерной лирики до танцевального попа, блюза и драм-н-бэйса.
+                            </p>
+                            <p class="about-text">
+                                Каждый трек начинается с живого текста — личной истории, эмоции или наблюдения. Нейросеть выступает как студийный аранжировщик и инструмент поиска звучания, но слова, смысл и интонация всегда остаются авторскими.
+                            </p>
+                        </div>
+
+                        <div class="pill-row">
+                            <a href="https://soundcloud.com/xazinoff" target="_blank" rel="noopener noreferrer" class="btn-small">SoundCloud →</a>
+                            <a href="https://t.me/xazinoff" target="_blank" rel="noopener noreferrer" class="btn-small">Telegram →</a>
+                            <a href="#contacts" class="btn-small">Написать автору</a>
+                        </div>
+                    </div>
+
+                    <div class="about-stats">
+                        <div class="glass stat-card">
+                            <div class="stat-value gradient-text">200+</div>
+                            <div class="stat-label">оригинальных авторских текстов в полном архиве</div>
+                        </div>
+                        <div class="glass stat-card">
+                            <div class="stat-value" style="color: var(--accent-purple);">5 языков</div>
+                            <div class="stat-label">пишу и сотрудничаю на RU · EN · ES · DE · FR</div>
+                        </div>
+                        <div class="glass stat-card">
+                            <div class="stat-value" style="color: var(--accent-pink-soft);">50 треков · 46 стихов</div>
+                            <div class="stat-label">уже доступно прямо на сайте для прослушивания и чтения</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Контакты -->
+        <section id="contacts" class="section">
+            <div class="container-form">
+                <h2 class="contact-heading">05 · Написать автору</h2>
+
+                <div class="glass contact-card">
+                    <form onsubmit="event.preventDefault();" class="form-stack">
+                        <div>
+                            <label for="contactInput" class="form-label">Твой контакт (TG / Email)</label>
+                            <input type="text" id="contactInput" autocomplete="name" placeholder="@username или почта" class="form-control">
+                        </div>
+
+                        <div>
+                            <label for="topicSelect" class="form-label">Тема</label>
+                            <select id="topicSelect" class="form-control">
+                                <option>Запрос прав на текст / демо</option>
+                                <option>Сотрудничество / фит</option>
+                                <option>Текст на заказ</option>
+                                <option>Отзыв слушателя</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="messageInput" class="form-label">Сообщение</label>
+                            <textarea id="messageInput" rows="4" placeholder="Привет, хочу обсудить трек или стих..." class="form-control"></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" onclick="copyMessage()" class="form-btn form-btn-copy">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+                                </svg>
+                                Скопировать для TG
+                            </button>
+                            <button type="button" onclick="openMail()" class="form-btn form-btn-mail">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                                Открыть в почте
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="contact-direct">
+                        <span>Связаться напрямую:</span>
+                        <div class="contact-direct-links">
+                            <a href="https://t.me/xazinoff" target="_blank" rel="noopener noreferrer">Telegram</a>
+                            <a href="https://soundcloud.com/xazinoff" target="_blank" rel="noopener noreferrer">SoundCloud</a>
+                            <a href="mailto:xazinoff.music@gmail.com">xazinoff.music@gmail.com</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>© <span id="currentYear">2027</span> XAZINOFF · Михаил Зиновкин. Все права защищены.</p>
+            <div class="footer-links">
+                <a href="https://soundcloud.com/xazinoff" target="_blank" rel="noopener noreferrer">SoundCloud</a>
+                <a href="https://t.me/xazinoff" target="_blank" rel="noopener noreferrer">Telegram</a>
+                <a href="mailto:xazinoff.music@gmail.com">Почта</a>
+                <a href="#top">Наверх ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно чтения полного стихотворения -->
+    <div class="modal-backdrop" id="poemModal" role="dialog" aria-modal="true" aria-labelledby="poemModalTitle" onclick="handleBackdropClick(event)">
+        <div class="modal-panel">
+            <div class="modal-header">
+                <div>
+                    <h3 class="serif modal-title" id="poemModalTitle"></h3>
+                    <p class="modal-author" id="poemModalAuthor"></p>
+                </div>
+                <div class="modal-tools">
+                    <button type="button" class="modal-icon-btn" id="fontMinusBtn" title="Уменьшить шрифт" aria-label="Уменьшить шрифт">A-</button>
+                    <button type="button" class="modal-icon-btn" id="fontPlusBtn" title="Увеличить шрифт" aria-label="Увеличить шрифт">A+</button>
+                    <button type="button" class="modal-icon-btn" onclick="closePoem()" aria-label="Закрыть">✕</button>
+                </div>
+            </div>
+            <div class="modal-body-scroll" id="poemModalScroll">
+                <div class="serif modal-verse" id="poemModalBody"></div>
+            </div>
+            <div class="modal-footer">
+                <div class="modal-nav">
+                    <button type="button" class="btn-small" id="prevPoemBtn">← Пред.</button>
+                    <span class="modal-pos" id="poemModalPos"></span>
+                    <button type="button" class="btn-small" id="nextPoemBtn">След. →</button>
+                </div>
+                <button type="button" class="btn-small" id="copyPoemBtn" onclick="copyActivePoem()">
+                    Скопировать текст
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Кнопка наверх -->
+    <button type="button" class="back-to-top" id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Наверх">
+        ↑
+    </button>
+
+    <!-- Уведомление -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        const AUTHOR_EMAIL = 'xazinoff.music@gmail.com';
+        const TRACKS = [{"id": "1eyU8fLIhWmUFGOsGyidUnzzMitR9a4Ga", "title": "Аа", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=1eyU8fLIhWmUFGOsGyidUnzzMitR9a4Ga", "driveUrl": "https://drive.google.com/file/d/1eyU8fLIhWmUFGOsGyidUnzzMitR9a4Ga/view"}, {"id": "1nePcFZIv7rdwicL69--v6fM0uGjOoGsP", "title": "Без тебя", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=1nePcFZIv7rdwicL69--v6fM0uGjOoGsP", "driveUrl": "https://drive.google.com/file/d/1nePcFZIv7rdwicL69--v6fM0uGjOoGsP/view"}, {"id": "1Mnpb8VEegBDYeMYc-Fc3zsjFS2LpR8gd", "title": "Без...", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=1Mnpb8VEegBDYeMYc-Fc3zsjFS2LpR8gd", "driveUrl": "https://drive.google.com/file/d/1Mnpb8VEegBDYeMYc-Fc3zsjFS2LpR8gd/view"}, {"id": "1eQEAnLQptMbZJyjHPYJ0u-ctKdrz5S0G", "title": "Будь счастлива", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=1eQEAnLQptMbZJyjHPYJ0u-ctKdrz5S0G", "driveUrl": "https://drive.google.com/file/d/1eQEAnLQptMbZJyjHPYJ0u-ctKdrz5S0G/view"}, {"id": "1UJT79nriunovJjRzlRHauLFiRG6rCAZb", "title": "Бываю", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=1UJT79nriunovJjRzlRHauLFiRG6rCAZb", "driveUrl": "https://drive.google.com/file/d/1UJT79nriunovJjRzlRHauLFiRG6rCAZb/view"}, {"id": "1lqSVQ3g5xlawMeqK5wfXBMuEWOxGq0zZ", "title": "В сердце лёд", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=1lqSVQ3g5xlawMeqK5wfXBMuEWOxGq0zZ", "driveUrl": "https://drive.google.com/file/d/1lqSVQ3g5xlawMeqK5wfXBMuEWOxGq0zZ/view"}, {"id": "1htAPUlh1LsZRmLx_h12QNQDC3uCL5sjN", "title": "Важнее всех", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=1htAPUlh1LsZRmLx_h12QNQDC3uCL5sjN", "driveUrl": "https://drive.google.com/file/d/1htAPUlh1LsZRmLx_h12QNQDC3uCL5sjN/view"}, {"id": "1gxzDjZ_Aobi3Za8BDkSV37VktRJXNgep", "title": "Веснушки пледа", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=1gxzDjZ_Aobi3Za8BDkSV37VktRJXNgep", "driveUrl": "https://drive.google.com/file/d/1gxzDjZ_Aobi3Za8BDkSV37VktRJXNgep/view"}, {"id": "1A-vFfzP1Tv_Y3BDNJl8NR4nA4cZ1GwHY", "title": "Взаимно", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=1A-vFfzP1Tv_Y3BDNJl8NR4nA4cZ1GwHY", "driveUrl": "https://drive.google.com/file/d/1A-vFfzP1Tv_Y3BDNJl8NR4nA4cZ1GwHY/view"}, {"id": "13o29B2a5uoKdulbFuVxF_XYTzyW2PB07", "title": "Всегда один", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=13o29B2a5uoKdulbFuVxF_XYTzyW2PB07", "driveUrl": "https://drive.google.com/file/d/13o29B2a5uoKdulbFuVxF_XYTzyW2PB07/view"}, {"id": "19qCQc2nZFHiQ3Ty025v02KQqFVkfGcFX", "title": "Выскреб когтями", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=19qCQc2nZFHiQ3Ty025v02KQqFVkfGcFX", "driveUrl": "https://drive.google.com/file/d/19qCQc2nZFHiQ3Ty025v02KQqFVkfGcFX/view"}, {"id": "1hpHWVZoYNhx_LjgBUsG-AfuSjeTgXCXH", "title": "Груз любви", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=1hpHWVZoYNhx_LjgBUsG-AfuSjeTgXCXH", "driveUrl": "https://drive.google.com/file/d/1hpHWVZoYNhx_LjgBUsG-AfuSjeTgXCXH/view"}, {"id": "12lsRJYugWbiTVBgkrNo7uuweZyBbiQMk", "title": "Душа", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=12lsRJYugWbiTVBgkrNo7uuweZyBbiQMk", "driveUrl": "https://drive.google.com/file/d/12lsRJYugWbiTVBgkrNo7uuweZyBbiQMk/view"}, {"id": "1yo7Naovy194pGhb9ZDuO6pgxJ3b8Xjpc", "title": "Закрою сердце на замок", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=1yo7Naovy194pGhb9ZDuO6pgxJ3b8Xjpc", "driveUrl": "https://drive.google.com/file/d/1yo7Naovy194pGhb9ZDuO6pgxJ3b8Xjpc/view"}, {"id": "16JhwXL2nhG3QJOIepsj4fIv7PvUvvKcK", "title": "Исцеленье", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=16JhwXL2nhG3QJOIepsj4fIv7PvUvvKcK", "driveUrl": "https://drive.google.com/file/d/16JhwXL2nhG3QJOIepsj4fIv7PvUvvKcK/view"}, {"id": "1SZrHim_R9FbLijM8buC7m_kNDb_pyeDW", "title": "Лишь тебя", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=1SZrHim_R9FbLijM8buC7m_kNDb_pyeDW", "driveUrl": "https://drive.google.com/file/d/1SZrHim_R9FbLijM8buC7m_kNDb_pyeDW/view"}, {"id": "1B8H5jyTwZ8652hMxJHcE77VSMlZ9dBfg", "title": "Люблю — Лишь", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=1B8H5jyTwZ8652hMxJHcE77VSMlZ9dBfg", "driveUrl": "https://drive.google.com/file/d/1B8H5jyTwZ8652hMxJHcE77VSMlZ9dBfg/view"}, {"id": "1IfDR75avekqAsNqVIFLHPrDjxHNC4XW1", "title": "Люблю — Лишь (Remix)", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=1IfDR75avekqAsNqVIFLHPrDjxHNC4XW1", "driveUrl": "https://drive.google.com/file/d/1IfDR75avekqAsNqVIFLHPrDjxHNC4XW1/view"}, {"id": "1AHiaoms7geUOCi_T4xQETQez_iv8neeL", "title": "Лёд", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=1AHiaoms7geUOCi_T4xQETQez_iv8neeL", "driveUrl": "https://drive.google.com/file/d/1AHiaoms7geUOCi_T4xQETQez_iv8neeL/view"}, {"id": "1R4NMGFTcw4kj3A2Rxz1wdU02uSiTgPM6", "title": "Мой Бог", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=1R4NMGFTcw4kj3A2Rxz1wdU02uSiTgPM6", "driveUrl": "https://drive.google.com/file/d/1R4NMGFTcw4kj3A2Rxz1wdU02uSiTgPM6/view"}, {"id": "1lM6mLx48eex155C3qelgurmhtQyL4jw3", "title": "Мой мир", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=1lM6mLx48eex155C3qelgurmhtQyL4jw3", "driveUrl": "https://drive.google.com/file/d/1lM6mLx48eex155C3qelgurmhtQyL4jw3/view"}, {"id": "1q6uhxVxWIz6f98M56iFfhv8dtQAjLZ8s", "title": "Навеки, навсегда", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=1q6uhxVxWIz6f98M56iFfhv8dtQAjLZ8s", "driveUrl": "https://drive.google.com/file/d/1q6uhxVxWIz6f98M56iFfhv8dtQAjLZ8s/view"}, {"id": "1DWQMF6ulE1oIh0_bLA3ZMy87XvlRxdGB", "title": "Не муза", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=1DWQMF6ulE1oIh0_bLA3ZMy87XvlRxdGB", "driveUrl": "https://drive.google.com/file/d/1DWQMF6ulE1oIh0_bLA3ZMy87XvlRxdGB/view"}, {"id": "1EmsIsU7j5Nn2JgwqOUNatXd0FhaBREnV", "title": "Не предашь", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=1EmsIsU7j5Nn2JgwqOUNatXd0FhaBREnV", "driveUrl": "https://drive.google.com/file/d/1EmsIsU7j5Nn2JgwqOUNatXd0FhaBREnV/view"}, {"id": "1kWpmHAqCjkyElYHEdwWP77BO_6YERVIV", "title": "Не разлучить", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=1kWpmHAqCjkyElYHEdwWP77BO_6YERVIV", "driveUrl": "https://drive.google.com/file/d/1kWpmHAqCjkyElYHEdwWP77BO_6YERVIV/view"}, {"id": "1SL0j50G5FcFHCBiJZnnWUlCWwGYHm9-x", "title": "Не разлучить нас", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=1SL0j50G5FcFHCBiJZnnWUlCWwGYHm9-x", "driveUrl": "https://drive.google.com/file/d/1SL0j50G5FcFHCBiJZnnWUlCWwGYHm9-x/view"}, {"id": "1v4rd2BZj2jd8Vh7BqAWYkhJNlwhA1Bh0", "title": "Не хочешь быть со мной ты честной", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=1v4rd2BZj2jd8Vh7BqAWYkhJNlwhA1Bh0", "driveUrl": "https://drive.google.com/file/d/1v4rd2BZj2jd8Vh7BqAWYkhJNlwhA1Bh0/view"}, {"id": "1aA5AhPGrySoNyc6BnL3YQWPycGI69oCA", "title": "О тебе", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=1aA5AhPGrySoNyc6BnL3YQWPycGI69oCA", "driveUrl": "https://drive.google.com/file/d/1aA5AhPGrySoNyc6BnL3YQWPycGI69oCA/view"}, {"id": "1gQdhfI4bzTHlL14OTMu2xdu2jA-vJPMd", "title": "Однажды...", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=1gQdhfI4bzTHlL14OTMu2xdu2jA-vJPMd", "driveUrl": "https://drive.google.com/file/d/1gQdhfI4bzTHlL14OTMu2xdu2jA-vJPMd/view"}, {"id": "17HZJKBrlGfHpBCx8M-0O4a71SowfrwNJ", "title": "Половинки (Cover)", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=17HZJKBrlGfHpBCx8M-0O4a71SowfrwNJ", "driveUrl": "https://drive.google.com/file/d/17HZJKBrlGfHpBCx8M-0O4a71SowfrwNJ/view"}, {"id": "1An11kmPqivXQrhuiWE3aAcjYsUfCJEvr", "title": "Прощай (Remix)", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=1An11kmPqivXQrhuiWE3aAcjYsUfCJEvr", "driveUrl": "https://drive.google.com/file/d/1An11kmPqivXQrhuiWE3aAcjYsUfCJEvr/view"}, {"id": "1ulvTu-t3YERa4_cojdjys4lYN74kzgFQ", "title": "Путь без меня", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=1ulvTu-t3YERa4_cojdjys4lYN74kzgFQ", "driveUrl": "https://drive.google.com/file/d/1ulvTu-t3YERa4_cojdjys4lYN74kzgFQ/view"}, {"id": "104L7Z7IJqamzwIfzzO-ys46hmD2I3Pgq", "title": "Серебро", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=104L7Z7IJqamzwIfzzO-ys46hmD2I3Pgq", "driveUrl": "https://drive.google.com/file/d/104L7Z7IJqamzwIfzzO-ys46hmD2I3Pgq/view"}, {"id": "10AzoinjtG5nHRiaJOPMPwTr1qO9PXaRv", "title": "Сломанные крылья (Remix)", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=10AzoinjtG5nHRiaJOPMPwTr1qO9PXaRv", "driveUrl": "https://drive.google.com/file/d/10AzoinjtG5nHRiaJOPMPwTr1qO9PXaRv/view"}, {"id": "1qRhToIw0v_Uk-uCZNS9b4aKA2BtNlAJB", "title": "Снова тепло", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=1qRhToIw0v_Uk-uCZNS9b4aKA2BtNlAJB", "driveUrl": "https://drive.google.com/file/d/1qRhToIw0v_Uk-uCZNS9b4aKA2BtNlAJB/view"}, {"id": "1_pzYNTG52RpVl_N-bKr-Te94s-rxLzKE", "title": "Типо, навсегда", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=1_pzYNTG52RpVl_N-bKr-Te94s-rxLzKE", "driveUrl": "https://drive.google.com/file/d/1_pzYNTG52RpVl_N-bKr-Te94s-rxLzKE/view"}, {"id": "1AbqRYXYWYOIBA7jVsBoQwonCe9WhM0WP", "title": "Ты", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=1AbqRYXYWYOIBA7jVsBoQwonCe9WhM0WP", "driveUrl": "https://drive.google.com/file/d/1AbqRYXYWYOIBA7jVsBoQwonCe9WhM0WP/view"}, {"id": "1g-F4dKNfOBq7x6qxPCEmTtqQjGTijCod", "title": "Ты (Cover)", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=1g-F4dKNfOBq7x6qxPCEmTtqQjGTijCod", "driveUrl": "https://drive.google.com/file/d/1g-F4dKNfOBq7x6qxPCEmTtqQjGTijCod/view"}, {"id": "1EUCfMqlQ5fj3UQByJlL_fI5IAEcrwYgj", "title": "Ты и Я", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=1EUCfMqlQ5fj3UQByJlL_fI5IAEcrwYgj", "driveUrl": "https://drive.google.com/file/d/1EUCfMqlQ5fj3UQByJlL_fI5IAEcrwYgj/view"}, {"id": "1iwOZQfZEkzbWcZ1JeMiXJ6aJd_4lZA1g", "title": "Ты прекрасна...", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=1iwOZQfZEkzbWcZ1JeMiXJ6aJd_4lZA1g", "driveUrl": "https://drive.google.com/file/d/1iwOZQfZEkzbWcZ1JeMiXJ6aJd_4lZA1g/view"}, {"id": "1xu5HBheG8sYMR7YqfHC-rBebv1lAanpV", "title": "Ты...", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=1xu5HBheG8sYMR7YqfHC-rBebv1lAanpV", "driveUrl": "https://drive.google.com/file/d/1xu5HBheG8sYMR7YqfHC-rBebv1lAanpV/view"}, {"id": "1HfyMjXJwtvmjTi-hBs_xdn7YQoIM0K5j", "title": "Тёплый плед — уютный дом", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=1HfyMjXJwtvmjTi-hBs_xdn7YQoIM0K5j", "driveUrl": "https://drive.google.com/file/d/1HfyMjXJwtvmjTi-hBs_xdn7YQoIM0K5j/view"}, {"id": "19M4azb5sXpZ4wTnze7tPZAhPoUWzNSze", "title": "Тёплый плед — уютный дом (Cover)", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=19M4azb5sXpZ4wTnze7tPZAhPoUWzNSze", "driveUrl": "https://drive.google.com/file/d/19M4azb5sXpZ4wTnze7tPZAhPoUWzNSze/view"}, {"id": "1Beg7PNF4iGt9g28yNk7kv0sC6a3OIUHk", "title": "Ушла безвозвратно", "lang": "RU", "audioUrl": "https://drive.google.com/uc?export=download&id=1Beg7PNF4iGt9g28yNk7kv0sC6a3OIUHk", "driveUrl": "https://drive.google.com/file/d/1Beg7PNF4iGt9g28yNk7kv0sC6a3OIUHk/view"}, {"id": "1XcmgsYsfxVl7jI4W9LcVCJLtLQNGmDMk", "title": "Pain", "lang": "EN", "audioUrl": "https://drive.google.com/uc?export=download&id=1XcmgsYsfxVl7jI4W9LcVCJLtLQNGmDMk", "driveUrl": "https://drive.google.com/file/d/1XcmgsYsfxVl7jI4W9LcVCJLtLQNGmDMk/view"}, {"id": "1DzZc_tNCTRevN8hk004M5qjCru9O-2tQ", "title": "Pain of Loss", "lang": "EN", "audioUrl": "https://drive.google.com/uc?export=download&id=1DzZc_tNCTRevN8hk004M5qjCru9O-2tQ", "driveUrl": "https://drive.google.com/file/d/1DzZc_tNCTRevN8hk004M5qjCru9O-2tQ/view"}, {"id": "1v8ZrieD0QfktSluQeigacqI1dXsH8fcW", "title": "Strange Tongue Tickle", "lang": "EN", "audioUrl": "https://drive.google.com/uc?export=download&id=1v8ZrieD0QfktSluQeigacqI1dXsH8fcW", "driveUrl": "https://drive.google.com/file/d/1v8ZrieD0QfktSluQeigacqI1dXsH8fcW/view"}, {"id": "15RzD523Rlw_5PovlUNUXv4CbJ2zCkUZd", "title": "White Noise Only You (Remix)", "lang": "EN", "audioUrl": "https://drive.google.com/uc?export=download&id=15RzD523Rlw_5PovlUNUXv4CbJ2zCkUZd", "driveUrl": "https://drive.google.com/file/d/15RzD523Rlw_5PovlUNUXv4CbJ2zCkUZd/view"}, {"id": "1W-Ea2GyTjg77sX41A1yhxjO5seKz9uNN", "title": "You Wanted It Easy, Light and Clear", "lang": "EN", "audioUrl": "https://drive.google.com/uc?export=download&id=1W-Ea2GyTjg77sX41A1yhxjO5seKz9uNN", "driveUrl": "https://drive.google.com/file/d/1W-Ea2GyTjg77sX41A1yhxjO5seKz9uNN/view"}, {"id": "19tzS-QvL_qEj2dZJuNorGd3k-iZocnmQ", "title": "Sentimientos que se enfriaron", "lang": "ES", "audioUrl": "https://drive.google.com/uc?export=download&id=19tzS-QvL_qEj2dZJuNorGd3k-iZocnmQ", "driveUrl": "https://drive.google.com/file/d/19tzS-QvL_qEj2dZJuNorGd3k-iZocnmQ/view"}];
+        const POEMS = [{"id": "spichki", "title": "Спички", "category": "Философское", "excerpt": "Останьтесь в собственном тумане,\nГде ложь давно вошла в привычку.\nЯ выбрал свет. Вам не понять...\nВедь вы не люди... Просто спички.", "fullText": "Останьтесь в собственном тумане,\nГде ложь давно вошла в привычку.\nЯ выбрал свет. Вам не понять...\nВедь вы не люди... Просто спички.", "lineCount": 4}, {"id": "seriy-vecher", "title": "Серый вечер", "category": "Разлука и память", "excerpt": "Твой подъезд хранит тепло,\nНо меня там не ждало.\nНа стекле дрожит вода,\nИ молчит моя звезда.", "fullText": "Твой подъезд хранит тепло,\nНо меня там не ждало.\nНа стекле дрожит вода,\nИ молчит моя звезда.\n\nСерый вечер словно нить.\nЯ учусь тебя забыть.\nЕсли сердце не остыло,\nЗначит, можно дальше жить.\nПусть болит моя душа.\nЯ вернусь к себе сперва.\n\nСерый вечер, тихий город.\nЯ дышу и снова жив.\nНо в сердце до сих пор\nТебя я не забыл.\nБуду помнить наши встречи\nИ тот наш последний вечер.\nТы осталась в моём сердце,\nИ тебя мне не забыть.\n\nСерый вечер, тихий город.\nЯ дышу и снова жив.\nНо в сердце до сих пор\nПамять наших вечеров.\nБуду помнить наши встречи,\nТот последний разговор.\nТы осталась в моих мыслях.\nВ том, как я смотрю в окно.", "lineCount": 26}, {"id": "domoy", "title": "Домой", "category": "Близость и тепло", "excerpt": "Не только губы тянутся к губам.\nБывает, сердце ищет притяженья.\nЯ здесь. Я сам не верил, что отдам\nТебе свои тревоги и сомненья.", "fullText": "Не только губы тянутся к губам.\nБывает, сердце ищет притяженья.\nЯ здесь. Я сам не верил, что отдам\nТебе свои тревоги и сомненья.\nС тобою можно выдохнуть, молчать,\nНе подбирать слова и объясненья,\nИ понемногу плечи распрямлять,\nИ отпускать привычку напряженья.\nПрижаться лбом и слушать в тишине,\nКак сердце бьётся, ближе и роднее.\nПусть дождь всю ночь стучится по стене.\nЯ обниму тебя ещё сильнее.\nЯ шёл сквозь лес, где снег следы занёс,\nГде ветер гнул озябшие деревья.\nТы дверь открыла и тепло до слёз\nВернуло мне забытое доверье.\nТеперь горит негромкий свет в окне,\nИ чай остыл, пока мы говорили.\nС тобою можно быть собою мне.\nЯ дома. Мы друг друга полюбили.", "lineCount": 20}, {"id": "dlya-tebya", "title": "Для тебя", "category": "Разлука и память", "excerpt": "Смотрю и чувствую: люблю,\nНо не признаюсь, не могу.\nВедь наши чувства под запретом,\nИ мы молчим всегда об этом.", "fullText": "Смотрю и чувствую: люблю,\nНо не признаюсь, не могу.\nВедь наши чувства под запретом,\nИ мы молчим всегда об этом.\nТы рядом, и я забываю,\nЧто нам нельзя, но я мечтаю.\nТвой взгляд меня опять пленяет,\nИ сердце всё само решает.\nЯ каждый раз хочу признаться,\nНо начинаю отступать.\nМне проще рядом оставаться,\nЧем всё разрушить и терять.\nТы моя боль и моя слабость.\nМоя прекрасная опасность.\nИ сколько ни тверди: «Забудь»,\nЯ всё равно к тебе тянусь.\nЯ говорю себе: «Не надо»,\nНо снова я ловлю твой взгляд.\nИ если ты со мною рядом,\nПойми: нам нет пути назад.\nПускай нельзя. Пускай опасно.\nПускай никто нас не поймёт.\nКогда ты рядом, всё прекрасно,\nИ сердце снова нас зовёт.\nНе обещай мне быть со мною,\nНе говори, что всё пройдёт.\nОстанься просто этой ночью.", "lineCount": 27}, {"id": "v-etu-noch", "title": "В эту ночь", "category": "Близость и тепло", "excerpt": "Скажи — и я к тебе приеду,\nСкажи — и я к тебе примчусь.\nВ твоих руках, забыв про время,\nЯ от всего освобожусь.", "fullText": "Скажи — и я к тебе приеду,\nСкажи — и я к тебе примчусь.\nВ твоих руках, забыв про время,\nЯ от всего освобожусь.\nЗа окнами осталась осень,\nДождями тронула стекло.\nНо если ты со мною рядом,\nМне тихо, нежно и тепло.\nДавай медленно, ближе ко мне,\nНе надо слов — всё ясно вполне.\nПускай весь мир остаётся вдали,\nЕсть только ты, есть только мы.\nМне хорошо, когда ты рядом,\nМне так спокойно в тишине.\nПускай эта ночь не кончается,\nПока ты танцуешь со мной в темноте.\nТвоя ладонь в моей ладони,\nТвоё дыхание у плеча.\nИ в этом тихом полумраке\nМне больше некуда бежать.\nПусть завтра снова станет сложным,\nПусть день развеет этот свет.\nНо в эту ночь мне важно только\nТебя не отпускать в ответ.\nНе обещай мне вечность вслух,\nНе говори красивых фраз.\nПобудь со мной ещё немного,\nПускай весь мир забудет нас.", "lineCount": 28}, {"id": "raz-prishel-potseluy", "title": "Раз пришёл — поцелуй", "category": "Для артистов", "excerpt": "Не играй. Не тяни.\nМы с тобой — не одни.\nНе шути. Не пойму.\nЯ иду в пустоту.", "fullText": "Не играй. Не тяни.\nМы с тобой — не одни.\nНе шути. Не пойму.\nЯ иду в пустоту.\nТы пришёл. Позови.\nВсё пылает внутри.\nТы пришёл. Не молчи.\nОстаёмся в ночи.\nНе зови. Не пойду.\nНе молчи. Я в бреду.\nТы ушёл. Не тоскуй.\nРаз пришёл — поцелуй.\nРаз пришёл — поцелуй.\nПоцелуй. Поцелуй.\nРаз пришёл — поцелуй.\nНу давай — поцелуй.\nПоцелуй. Поцелуй.\nРаз пришёл — поцелуй.\nНе тяни. Не шути.\nПодойди — поцелуй.\nНе дыши. Догорит.\nНе спеши. Не болит.\nЯ твоя. Ты ничей.\nТы молчишь. Я ручей.\nРаз пришёл — поцелуй.\nПоцелуй. Поцелуй.\nРаз пришёл — поцелуй.\nНу давай — поцелуй.\nОбернись. Не беги.\nОстаюсь. На краю.\nНе держи. Не могу.\nТы чужой. Я молчу.", "lineCount": 32}, {"id": "ya-ne-lyublyu-tebya", "title": "Я не люблю тебя", "category": "С иронией", "excerpt": "Я не люблю тебя —\nЧто дрожь в коленях.\nЯ не люблю —\nЧто тесно в животе.", "fullText": "Я не люблю тебя —\nЧто дрожь в коленях.\nЯ не люблю —\nЧто тесно в животе.\nЯ не люблю\nГлаза твои оленьи.\nЯ не люблю...\nИ чувства не сильней.\nЯ не люблю твой смех,\nТвои веснушки.\nЯ не люблю тебя\nБез всяких «за» и «что».\nЯ не люблю\nТвои смешные шутки.\nЯ не люблю.\nИ больше ничего.\nЯ не люблю тебя.\nТак проще спорить.\nЯ не люблю тебя.\nСкажи, что веришь мне.\nЯ не люблю тебя...\nНо кто же помнит,\nКому я улыбаюсь в тишине? ;)\nЯ не люблю тебя —\nЗапомни это точно.\nНе жду твоих шагов,\nНе думаю о нас.\nНо если ты уйдёшь\nСейчас, не попрощавшись,\nЯ, кажется, впервые\nСкажу тебе: нельзя.\nЯ не люблю\nТвоё пальто в прихожей.\nЯ не люблю\nТвои ключи в замке.\nИ прячу взгляд,\nКак будто бы я занят.\nСовсем не улыбаюсь —\nВ темноте. ;)\nЯ не люблю твой голос\nИ дыхание.\nЯ не люблю\nМоменты тишины.\nИ каждый день\nМне дарит ожидание,\nЧто ты всегда...\nСо мной не рядом. Ты.\nЯ не люблю тебя —\nИ улыбаюсь честно.\nНо прячу взгляд\nИ делаю я вид.\nТы только подойди\nПоближе, если сможешь —\nМне нечего терять,\nКроме причин любить.\nЯ не люблю тебя...\nНу конечно, я тебя не люблю.\nТы же веришь? 😊", "lineCount": 58}, {"id": "my-vse-mertvy", "title": "Мы все мертвы", "category": "Философское", "excerpt": "Мы все мертвы.\nМы все убиты.\nВедь нет любви.\nУбита бытом.", "fullText": "Мы все мертвы.\nМы все убиты.\nВедь нет любви.\nУбита бытом.\nМы не живём.\nМы существуем\nИ больше нас не разбудить.\nПроснись, кричим.\nНо не проснёмся.\nНам без иллюзии не жить.\nХочу я жить.\nХочу проснуться.\nХочу увидеть,\nЧто вокруг.\nНе с мёртвыми людьми очнуться,\nА жить, надеяться, любить.", "lineCount": 16}, {"id": "pustota", "title": "Пустота", "category": "Разлука и память", "excerpt": "Я не умел сказать прости,\nМолчал, когда ты ждала слов.\nЯ прятал чувства за спиной,\nБоясь признаться вновь и вновь.", "fullText": "Я не умел сказать прости,\nМолчал, когда ты ждала слов.\nЯ прятал чувства за спиной,\nБоясь признаться вновь и вновь.\nКазалось, что всегда я прав,\nНо ты тихонько уходила.\nЯ всё испортил, сделав шаг.\nТеперь вернуть тебя нет силы.\nЯ не прошу забыть обиды,\nНе обещаю всё вернуть.\nНо если сердце ещё бьётся,\nПозволь мне хоть к тебе шагнуть.\nЯ сам разрушил нашу жизнь.\nМоя вина, твоя обида.\nНо без тебя лишь пустота,\nИ эта боль не будет скрыта.\nЯ всё иду, но нету сил,\nХоть знаю, не вернуть года.\nМоя мечта, моя любовь...\nОсталась только пустота.", "lineCount": 20}, {"id": "polovinki", "title": "Половинки", "category": "Близость и тепло", "excerpt": "Люблю тебя, я очень сильно,\nМне без тебя невыносимо,\nМне без тебя совсем никак,\nИ я слоняюсь, как дурак.", "fullText": "Люблю тебя, я очень сильно,\nМне без тебя невыносимо,\nМне без тебя совсем никак,\nИ я слоняюсь, как дурак.\nМы половинки, слышишь,\nНе разбить нас никогда.\nТвоя любовь мой свет,\nМоя вода, моя звезда.\nИ даже если мир погаснет вдруг во мгле,\nМы на земле, ведь ты первая половина моя.\nТы половина моя,\nИ мне невыносимо,\nИ мне невыносимо,\nКогда тебя со мною нет.\nКак будто потушили свет.\nМы половинки, слышишь,\nНе разбить нас никогда.\nТвоя любовь мой свет,\nМоя вода, моя звезда.\nДа, моя звезда.\nИ даже если мир погаснет вдруг во мгле,\nЯ буду рядом, ты поверь, мы на земле.\nТы для меня одна отрада,\nЛишь ты спасла меня от ада.\nТы помогла бороться мне,\nТвоя любовь всего сильней.\nИ для тебя я на всё готов,\nВедь мы с тобой одна семья.\nТак будь же ты всегда красива,\nВедь я вторая половина.\nМы половинки, слышишь,\nНе разбить нас никогда.\nТвоя любовь мой свет,\nМоя вода, моя звезда.\nИ даже если мир погаснет вдруг во мгле,\nЯ буду рядом, ты поверь, мы на земле.\nА половинки не разбить,\nНас никому не разлучить.", "lineCount": 38}, {"id": "ne-vstretimsya-segodnya", "title": "Не встретимся сегодня?", "category": "Близость и тепло", "excerpt": "Не встретимся сегодня?\nХотя бы невзначай -\nНа пару наших шуток,\nНа пиво или чай.", "fullText": "Не встретимся сегодня?\nХотя бы невзначай -\nНа пару наших шуток,\nНа пиво или чай.\nА если ночь случайно\nОпять нас позовёт -\nМы будем наслаждаться\nДруг другом без забот.\nИ пусть мы не признаем,\nЧто тянет нас опять -\nДостаточно улыбки,\nИ я весь твой опять.\nЯ понимаю - глупость,\nИ разум молвит: «Брось!»\nНо стоит прикоснуться -\nПо телу снова дрожь.\nТак что же мы решаем?\nУвидимся иль нет?\nТы просто улыбнись мне -\nИ я приму ответ. 😉", "lineCount": 20}, {"id": "vyshel-iz-tumana", "title": "Вышел из тумана", "category": "Разлука и память", "excerpt": "Я вышел из тумана,\nВернулся к жизни вновь.\nЯ бросил всё, что раньше\nКалечило любовь.", "fullText": "Я вышел из тумана,\nВернулся к жизни вновь.\nЯ бросил всё, что раньше\nКалечило любовь.\nШесть лет я жил в тумане,\nНе видел света дня.\nИ счастье было рядом,\nНо проходило зря.\nКак хорошо мне стало\nБез этой вечной тьмы.\nВсё это отпускаю,\nСжигаю все мосты.\nНачну я всё сначала,\nБез груза и без лжи.\nИ, может быть, однажды\nСкажу тебе прости.\nИ снова станет ярко,\nДуша вновь запоёт.\nИ снова буду счастлив,\nИ боль моя уйдёт.\nТеперь же мне прекрасно.\nЯ снова вижу мир.\nЗачем потратил годы?\nЗачем себя губил...", "lineCount": 24}, {"id": "znakomstvo", "title": "Знакомство", "category": "Разлука и память", "excerpt": "Мы познакомились когда прощались.\nУзнали мы друг друга от и до.\nМы в наши чувства никогда не углублялись.\nИ потеряли всё. И мы никто.", "fullText": "Мы познакомились когда прощались.\nУзнали мы друг друга от и до.\nМы в наши чувства никогда не углублялись.\nИ потеряли всё. И мы никто.\nДруг другу стали мы совсем чужие.\nМне одиноко так, не буду лгать.\nНо отношения наши никакие.\nНе любишь... Смею я предполагать.\nКогда пошло всё не по плану.\nКогда мы потеряли эту нить.\nТу нить, что вместе нас связала.\nИ почему — не знаем, как нам быть.", "lineCount": 12}, {"id": "vse-lozh", "title": "Всё ложь", "category": "Разлука и память", "excerpt": "Ведь ты могла предупредить,\nИ это было б справедливо.\nНо не смогу тебе я верить.\nВедь верить больше нету силы.", "fullText": "Ведь ты могла предупредить,\nИ это было б справедливо.\nНо не смогу тебе я верить.\nВедь верить больше нету силы.\nТы снова предала меня,\nТы снова променяла дружбу\nНа ложь, пустые обещанья\nТого, кто нам совсем не нужен.\nНа этом всё. Прости, прощай,\nЯ больше верить не смогу.\nТак будьте счастливы, что вряд ли\nПройдёт ведь третье число!!!\nИ снова будешь ты одна,\nИ снова будешь одинока.\nНо больше звать меня не нужно,\nКогда поймёшь, как жизнь жестока.", "lineCount": 16}, {"id": "i-pust", "title": "И пусть", "category": "Разлука и память", "excerpt": "Пускай мы видимся не часто,\nПускай нам счастье лишь на миг.\nЗа эти встречи, за мгновенья\nЯ образ в сердце твой воздвиг.", "fullText": "Пускай мы видимся не часто,\nПускай нам счастье лишь на миг.\nЗа эти встречи, за мгновенья\nЯ образ в сердце твой воздвиг.\nИ счастлив я лишь в те минуты,\nКогда мы рядом — ты и я.\nНо знаю: нам не быть с тобою,\nНе станет нашей жизнь моя.\nИ всё же я тебя желаю\nДо дрожи, до потери сил.\nКружится голова от чувства,\nКак будто мир нас породнил.\nМы предназначены друг другу,\nПусть даже путь у нас иной.\nТы остаёшься моей тайной,\nМоей любовью неземной.", "lineCount": 16}, {"id": "dusha", "title": "Душа", "category": "Близость и тепло", "excerpt": "Ты стала очень быстро для меня важна,\nЯ знал: любовь порой ведёт сквозь тьму и боль.\nНо я готов принять любую истину,\nВедь я хочу тебя. И только лишь тебя.", "fullText": "Ты стала очень быстро для меня важна,\nЯ знал: любовь порой ведёт сквозь тьму и боль.\nНо я готов принять любую истину,\nВедь я хочу тебя. И только лишь тебя.\nЯ говорю сейчас о нас,\nО чувствах, что пылают щас.\nС тобой хочу построить жизнь.\nИ буду лишь тебя любить.\nПусть будут дни, где страх и мгла,\nНо я храню твой свет в глазах!\nПусть мир швыряет нас в края,\nГде нет ни света, ни огня!\nЯ всё равно к тебе приду,\nСвою любовь я сохраню.\nТы мой рассвет, моя беда,\nМоя судьба. Навеки навсегда.\nЯ душу пред тобой положил на алтарь,\nИ лишь с тобою быть хотел во все века.\nСколько б ни отмерял бог нам вместе быть,\nС тобой я готов совсем и обо всём забыть.\nЯ говорю сейчас о нас,\nО чувствах, что сжигают нас.\nС тобой хочу построить жизнь.\nИ буду лишь тебя любить.\nПусть будут дни, где страх и мгла,\nНо я храню твой свет в глазах!\nПусть мир швыряет нас в края,\nГде нет ни света, ни огня.\nЯ всё равно к тебе приду,\nСвою любовь я сохраню.\nТы мой рассвет, моя беда,\nМоя судьба. На все века.\nЕсли тьма нас заберёт,\nЕсли холод нас найдёт,\nЯ не стану звать на свет.\nЯ сам стану тьмой тебе в ответ.\nПусть будут дни, где страх и мгла,\nНо я храню твой свет в глазах.\nПусть мир швыряет нас в края,\nГде нет ни света, ни огня.\nЯ всё равно к тебе приду,\nСвою любовь я сохраню.\nТы мой рассвет, моя беда,\nМоя судьба. На все века.\nМоя судьба...\nНавсегда...", "lineCount": 46}, {"id": "zvezdochyot", "title": "Звездочёт", "category": "Близость и тепло", "excerpt": "Я звездочёт твоих бездонных глаз,\nТону в них, словно во вселенной.\nИ, глядя в них, тону я каждый раз,\nИ становлюсь как будто дух нетленный.", "fullText": "Я звездочёт твоих бездонных глаз,\nТону в них, словно во вселенной.\nИ, глядя в них, тону я каждый раз,\nИ становлюсь как будто дух нетленный.\nТвои глаза как будто океан,\nИ я тону в них, стоит мне взглянуть.\nВ них каждый раз я нахожу свой шанс\nЗабыть весь мир и больше не уснуть.\nВ их глубине и тайна, и покой,\nКоторых мне нигде не отыскать.\nИ каждый раз, когда я вновь с тобой,\nХочу забыть и заново начать.\nЯ в них смотрю и понял: я пропал.\nИ нахожу себя в их глубине.\nКак будто кто-то мне тебя послал,\nЧтоб я навек остался в этом сне.\nИ пусть рассвет развеет этот сон,\nИ пусть судьба нас разведёт с тобой,\nЯ всё равно услышу этот зов —\nТвоих бездонных глаз перед собой.", "lineCount": 20}, {"id": "vesnushki", "title": "Веснушки", "category": "Близость и тепло", "excerpt": "Томный вечер, твои веснушки, пушистый плед.\nКрошки пиццы на подушке, в темноте твой силуэт.\nГоворишь, что ты не любишь — в этом, правды, и вовсе нет.\nСериалы мы в обнимку. Без объятий жизни нет.", "fullText": "Томный вечер, твои веснушки, пушистый плед.\nКрошки пиццы на подушке, в темноте твой силуэт.\nГоворишь, что ты не любишь — в этом, правды, и вовсе нет.\nСериалы мы в обнимку. Без объятий жизни нет.\nВ этом мире лишь вдвоём,\nТёплый плед и тихий дом.\nТы со мной — и всё понятно,\nБольше мне не нужно слов.\nЗа окном там шум и спешка,\nСуета пустых забот,\nА у нас своя утеха,\nСвой особенный полёт.\nТы вздремнула чуть дыша,\nУтыкаясь мне в плечо.\nИ тогда поймёт душа,\nКак же сильно я влюблён.\nВ этом мире лишь вдвоём,\nТёплый плед и тихий дом.\nТы со мной — и всё понятно,\nБольше мне не нужно слов.\nВ этом мире лишь вдвоём,\nТёплый плед, уютный дом.\nТы со мной — и всё понятно,\nБольше мне не нужно...", "lineCount": 24}, {"id": "vstrecha", "title": "Встреча", "category": "Близость и тепло", "excerpt": "Вот и близко наша встреча.\nИ прошла почти, ведь, вечность.\nОжидания, тревоги. Я лечу к тебе.\nО боги!!!", "fullText": "Вот и близко наша встреча.\nИ прошла почти, ведь, вечность.\nОжидания, тревоги. Я лечу к тебе.\nО боги!!!\nЯ волнуюсь, ожидаю.\nНашу встречу хоть и рано...\nНо мы встретиться должны.\nВедь друг другу мы нужны.\nЯ не знаю, как нам дальше.\nНо сегодня для тебя —\nЗвёзды с неба. И без фальши...\nЯ хочу! Хочу тебя.", "lineCount": 12}, {"id": "da", "title": "Да", "category": "Близость и тепло", "excerpt": "Скажи — и я к тебе приеду,\nСкажи — и я к тебе примчусь.\nТы знаешь: лишь с тобою вместе\nЗабуду я тоску и грусть.", "fullText": "Скажи — и я к тебе приеду,\nСкажи — и я к тебе примчусь.\nТы знаешь: лишь с тобою вместе\nЗабуду я тоску и грусть.\nЯ лишь с тобой.\nКогда мы вместе,\nСчастливым буду.\nПусть на чуть.\nПри каждой встрече я надеюсь,\nЛишь наша встреча снимет грусть.\nВедь ты отдушина моя,\nИ я надеюсь, что и я.\nЯ не хочу тебя терять,\nВедь ты же любишь?\nХочу знать.\nМне лишь с тобою хорошо,\nС тобой всегда мне так спокойно.\nНо вместе нам с тобой не быть.\nОт этого всегда мне больно.\nНо с этой мыслью свыкся я,\nПринял: нам вместе не бывать.\nЯ всё равно готов прогнуться\nЛишь для тебя...\nГотов принять.\nВедь для меня ты много значишь.\nИ для тебя готов на всё.\nИ лишь с тобой всегда я счастлив.\nИ лишь с тобой мне хорошо.", "lineCount": 28}, {"id": "davai", "title": "Давай", "category": "Близость и тепло", "excerpt": "Давай мы вместе разожжём огонь.\nИ отдадимся чувствам без остатка.\nПускай сгорит всё в пламени дотла.\nВедь мне давно уже совсем не жарко.", "fullText": "Давай мы вместе разожжём огонь.\nИ отдадимся чувствам без остатка.\nПускай сгорит всё в пламени дотла.\nВедь мне давно уже совсем не жарко.\nИ пусть весь мир сгорает без следа.\nПускай исчезнет всё, что было раньше.\nЛишь ты важна. И будет так всегда.\nЛишь ты важна. Скажу тебе без фальши.\nТвою дорогу устелю цветами.\nТебе я всё тепло своё отдам.\nИ красотой твоей я восхищаюсь.\nТы разделила сердце пополам.\nИ пусть погаснут звёзды в небесах,\nПускай весь мир исчезнет без следа.\nС тобой пройду сквозь пламя и сквозь холод,\nНе отпущу тебя я никогда.", "lineCount": 16}, {"id": "angel", "title": "Ангел", "category": "Философское", "excerpt": "Я смотрю за окном — за окном только пыль.\nЭто всё как в кино, ну а может быть — быль.\nЗа окном пустота, нет и блеска огня,\nПотому что со мною нет сегодня меня.", "fullText": "Я смотрю за окном — за окном только пыль.\nЭто всё как в кино, ну а может быть — быль.\nЗа окном пустота, нет и блеска огня,\nПотому что со мною нет сегодня меня.\nЧёрный ангел глядит и пророчит нам боль.\nЯ устал и забыл, что такое любовь.\nЧёрный ангел летит, за собою маня,\nПотому что собою нет СЕГОДНЯ МЕНЯ!", "lineCount": 8}, {"id": "boris", "title": "Борис", "category": "С иронией", "excerpt": "Жил-был Борис — чудак не простой,\nНе то чтоб герой, не то чтоб святой.\nОн спал до обеда, потом он зевал,\nА дел на сегодня опять он не знал.", "fullText": "Жил-был Борис — чудак не простой,\nНе то чтоб герой, не то чтоб святой.\nОн спал до обеда, потом он зевал,\nА дел на сегодня опять он не знал.\nС медоедом сходства — ну просто портрет:\nИ тот похуист, и ненужен совет.\nБорис-медоед, словно братья навек,\nХотя тот животное, а он человек.\nМедоед к улью идёт не спеша,\n«Успею, — бормочет, — вот чудеса!»\nА Борис у окна сидит, смотрит вдаль,\nМечтает, чтоб кто-то подал на миндаль.\nРаздолбай? Да, в точку! Охломон?\nЗато улыбается, пьёт самогон.\nТо хмурился строго, то вдруг хохотать —\nС Борисом рядом нельзя унывать!\nОднажды решил он исправиться вдруг:\n«Всё! Буду активным, как горный паук!»\nВстал утром рано, взял веник, метлу...\nЖеланье пропало — и в сон на ходу.\nПриснился ему медоед-близнец:\n«Зачем торопиться? Какой интерес?\nПусть мир подождёт, ведь жизнь — не забег,\nПослушай, дружище, мой мудрый совет!»\nПроснулся Борис, потянулся опять,\nРешил: «Ну и пусть! Мне и так благодать!»\nИ с этой улыбкой, с душой озорной,\nОн счастлив по-своему, весь неземной.\nТак пусть же Борис, наш чудак золотой,\nЖивёт беззаботно, с мечтой удалой!\nВедь если в душе — солнца свет и весна,\nВедь быть раздолбаем — почти красота!", "lineCount": 32}, {"id": "kak-horosho", "title": "Как хорошо", "category": "С иронией", "excerpt": "Как хорошо, что я не вы.\nНо вы-то вы, увы, увы.\nИ я так рад, что я отличен.\nВедь я совсем не обезличен.", "fullText": "Как хорошо, что я не вы.\nНо вы-то вы, увы, увы.\nИ я так рад, что я отличен.\nВедь я совсем не обезличен.\nВедь я с душой. И чувства есть.\nА вы не помните про честь.\nПро то, что нужна человечность.\nА ведь прошла совсем не вечность.\nС тех пор как были вы прекрасны\nДушой. Но всё теперь напрасно.", "lineCount": 10}, {"id": "kokainetka", "title": "Кокаинетка", "category": "Философское", "excerpt": "Что ты плачешь, глупая деточка,\nВ мокрых бульварах, в неоновой сеточке?\nНожки тонкие, колготки рваные,\nТы кокаином, детка, отравлена.", "fullText": "Что ты плачешь, глупая деточка,\nВ мокрых бульварах, в неоновой сеточке?\nНожки тонкие, колготки рваные,\nТы кокаином, детка, отравлена.\nОсень воет, слякоть бульварная,\nТы на грани, ты на грани, кошмарная...\nКокаинетка, кокаинетка,\nВ твоих венах гниль, как таблетка.\nКокаинетка, кокаинетка,\nСиреневый трупик — твоя анкетка.\n(О-о-о-о) Кокаинетка!\n(О-о-о-о) В мокрых бульварах!\n(О-о-о-о) Кокаинетка!\n(О-о-о-о) Распятая в парах!\nТы кричишь, но никто не слышит,\nТы отравленный призрак, не дышишь.\nПодтяни чулки, ступай в тьму,\nТам никто не спросит, к кому.\nНе плачь, не стоит, деточка,\nЛучше в ночь, в ночь, в ночь, в ночь...\n(Звук дождя, затихающий бит)", "lineCount": 21}, {"id": "ya-tak-lyublyu-tebya", "title": "Я так люблю тебя", "category": "С иронией", "excerpt": "Я так люблю тебя —\nЧто дрожь в коленях.\nЯ так люблю —\nЧто тесно в животе.", "fullText": "Я так люблю тебя —\nЧто дрожь в коленях.\nЯ так люблю —\nЧто тесно в животе.\nЯ так люблю\nГлаза твои оленьи.\nЯ так люблю…\nИ чувства всё сильней.\nЯ так люблю твой смех,\nТвои веснушки.\nЯ так люблю тебя\nБез всяких «за» и «что».\nЯ так люблю\nТвои смешные шутки.\nЯ так люблю,\nИ больше ничего.\nЯ так люблю твой голос\nИ дыхание.\nЯ так люблю\nМоменты тишины.\nИ каждый день\nМне дарит ожидание,\nЧто ты всегда\nСо мною рядом. Ты.", "lineCount": 24}, {"id": "my-v-zhizni-lyubim-tolko-raz", "title": "Мы в жизни любим только раз", "category": "Близость и тепло", "excerpt": "Мы в жизни любим только раз…\nТолько раз…\nТолько раз…\nТы мой мотив", "fullText": "Мы в жизни любим только раз…\nТолько раз…\nТолько раз…\nТы мой мотив\nТы мой мотив\nСердце в крови\nСердце в крови\nМы в жизни любим только раз,\nА после ищем лишь похожих.\nПисал поэт — и я сейчас\nСогласен с ним. Во всём. О боже.\nЯ не хочу других искать,\nЯ не хочу, чтоб всё менялось.\nТебя люблю — и в этом боль,\nИ это всё, что мне осталось.\nНе отпускай\nНе отпускай\nЯ без тебя\nСгораю знай\nТы мой мотив\nТы мой мотив\nСердце в крови\nСердце в крови\nТы мой мотив\nТы мой мотив\nБез тебя я\nНе живой\nНе нужно мне чужих дорог,\nНе нужно правды и прощаний.\nТы мой последний эпилог,\nТы боль моя и оправданье.\nИ если мир сгорит дотла,\nПусть всё исчезнет между нами,\nЯ помню лишь твои глаза,\nИ это в сердце оправданье.\nНе отпускай\nНе отпускай\nСмотри в глаза\nИ просто знай\nТы мой мотив\nТы мой мотив\nСердце в крови\nСердце в крови\nТы мой мотив\nТы мой мотив\nБез тебя я\nНе живой\nТолько раз\nТолько раз\nМы в жизни любим только раз\nТолько ты\nТолько ты\nМне не нужен больше никто\nТы мой мотив\nТы мой мотив\nСердце в крови\nСердце в крови\nТы мой мотив\nТы мой мотив\nБез тебя я\nНе живой\nТолько раз…\nТолько ты…\nТы мой мотив", "lineCount": 64}, {"id": "ne-nado-lyubit-do-kontsa", "title": "Не надо любить до конца", "category": "Разлука и память", "excerpt": "Не надо любить до конца.\nНе нужно терпеть эту боль.\nВедь все эти чувства — обман.\nПриносят они лишь боль.", "fullText": "Не надо любить до конца.\nНе нужно терпеть эту боль.\nВедь все эти чувства — обман.\nПриносят они лишь боль.\nНе верю я больше словам.\nНе верю я больше в любовь.\nЯ больше не верю вам.\nВедь в сердце одна лишь кровь.\nИ больше не знаю как.\nИ больше я не прощу.\nВедь больше я не хочу\nПонять и скатиться вновь.\nНе надо любить до конца.\nНе нужно терпеть эту боль.\nВедь все эти чувства — обман.\nПриносят они лишь боль.\nНе верю я больше словам.\nНе верю я больше в любовь.\nЯ больше не верю вам.\nВедь в сердце одна лишь кровь.\nИ больше я не пойму как.\nИ больше я не прощу.\nВедь больше я не хочу\nПонять и влюбиться вновь.\nНе надо искать причин.\nНе нужно кричать: «Вернись».\nЯ больше не верю вам.\nУже не ищу причин.\nПричины любить больше нет.\nОсталась одна лишь боль.\nЯ больше не верю вам.\nЯ больше не верю в любовь.", "lineCount": 32}, {"id": "ty-ne-smogla-sberech-lyubov", "title": "Ты не смогла сберечь любовь", "category": "Разлука и память", "excerpt": "Ты не смогла сберечь любовь.\nТы оказалась слишком слабой.\nИ знай: не воспылает вновь\nТо чувство, что дарило слабость.", "fullText": "Ты не смогла сберечь любовь.\nТы оказалась слишком слабой.\nИ знай: не воспылает вновь\nТо чувство, что дарило слабость.\nНу что ж... Пускай. Желаю счастья.\nЯ понял всё. Прости, прощай.\nМне жаль, но больше не смогу\nТебя любить, хоть обещал.\nТы всё разбила похуизмом.\nНе ценишь ты меня совсем.\nА я не мог быть тем, кто будет\nТерпеть игнор,", "lineCount": 12}, {"id": "otnosheniya-eto-iskusstvo", "title": "Отношения — это искусство", "category": "Разлука и память", "excerpt": "Ты не знаешь, что значит любить,\nТы не знаешь, что значат чувства.\nА ведь нужно друг друга понять.\nОтношения — это искусство.", "fullText": "Ты не знаешь, что значит любить,\nТы не знаешь, что значат чувства.\nА ведь нужно друг друга понять.\nОтношения — это искусство.\nОтношения — это прекрасно,\nНо порой их непросто сберечь.\nЯ готов был на всё ради нас,\nЧтобы вместе идти, вместе петь.\nВедь могли бы мы вместе быть,\nВедь могли бы мы счастливо жить.\nЯ хотел тебе душу открыть,\nИ с тобою одним целым быть.\nНо, похоже, всё было игрой,\nТолько я не играл, как ты.\nЯ всерьёз называл это счастьем,\nА теперь остывают мечты.\nЯ расстроен, конечно, поверь,\nНе такого я ждал между нами.\nНе смогла ты открыть эту дверь,\nИ остались лишь воспоминания.\nНе открыла ты душу мне,\nНе дала мне к тебе прикоснуться.\nЯ хотел быть опорой тебе,\nНо не смог до тебя дотянуться.\nНо осталась тяжесть в душе,\nИ теперь я живу без тебя.\nТолько дальше идти всё трудней...\nВсё трудней... И больней... без тебя...", "lineCount": 28}, {"id": "prosti-menya", "title": "Прости меня", "category": "Разлука и память", "excerpt": "Я столько раз молчал не вовремя,\nКогда тебе нужны слова.\nИ прятал чувства за условиями,\nКак будто был всегда я прав.", "fullText": "Я столько раз молчал не вовремя,\nКогда тебе нужны слова.\nИ прятал чувства за условиями,\nКак будто был всегда я прав.\nЯ видел: ты отдаляешься,\nНо продолжал всё усложнять.\nТеперь я без тебя теряюсь,\nИ поздно что-то объяснять.\nЯ не прошу забыть обиды,\nНе обещаю всё вернуть.\nНо если сердце ещё слышит,\nПозволь к тебе хотя б шагнуть.\nПрости меня, прости меня,\nЯ сам разрушил всё любя.\nТы моя боль, моя вина,\nБез тебя... пустота.\nПрости меня, прости меня,\nЯ всё ещё иду к тебе.\nПускай нельзя вернуть назад,\nНо ты осталась во мне.\nПрости меня…\nМоя вина…\nБез тебя…\nПустота…\nЯ говорил: «Пройдёт, забудется».\nНо каждый вечер — о тебе.\nМне без тебя уже не дышится,\nЯ будто в собственной тюрьме.\nНе нужно громких обещаний,\nНе нужно лишних, горьких фраз.\nЯ просто понял слишком поздно.\nМне нужен был всего лишь шанс.\nЯ не прошу забыть обиды,\nНе обещаю всё вернуть.\nНо если сердце ещё слышит,\nПозволь к тебе хотя б шагнуть.\nПрости меня, прости меня,\nЯ сам разрушил всё любя.\nТы моя боль, моя вина,\nБез тебя... пустота.\nПрости меня, прости меня,\nЯ всё ещё иду к тебе.\nПускай нельзя вернуть назад,\nНо ты осталась во мне.\nЕсли услышишь среди ночи\nМой голос в музыке пустой,\nЯ не прошу начать всё снова...\nЛишь знай: я был неправ с тобой.\nПрости меня, прости меня,\nЯ сам разрушил всё любя.\nТы моя боль, моя вина,\nБез тебя... пустота.\nПрости меня, прости меня,\nПускай нас больше не спасти.\nЯ отпущу тебя, но знай:\nМне не уйти из этой любви.\nПрости меня…\nПрости…", "lineCount": 58}, {"id": "da-vopros", "title": "Да?", "category": "Разлука и память", "excerpt": "Мы встретились с тобой не зря,\nИ я надеюсь — не случайно.\nЖизнь дарит шансы нам, даря\nВозможность удержать желанья.", "fullText": "Мы встретились с тобой не зря,\nИ я надеюсь — не случайно.\nЖизнь дарит шансы нам, даря\nВозможность удержать желанья.\nЛюбовь приходит не всегда,\nЕё нельзя прогнать специально.\nЯ верю: будет свет тогда,\nКогда взаимность между нами.\nЯ столько раз искал то чудо,\nОно коварно... тяжело.\nНо я такой! Такой я буду!!!\nИ буду только лишь с тобой.\nЗахочешь? Буду! Только слово.\nЧтоб дальше было нам светло.\nНам нужно быть вдвоём всегда.\nВедь всё даётся не всегда.\nВсе встречи — это лишь нам шанс,\nКогда два сердца бьются вместе.\nСлучайных встреч на свете нет,\nИ мы нужны тогда друг другу.\nКогда дают мечты и свет,\nКогда утихнет боль и горе...\nНо я так больше не хочу\nЖить в ожидании обмана.\nХочу любить одну... молчу\nО чувствах без остатка, без тумана.\nБыть честным, верным и простым,\nБыть благодарным за мгновенья...\nХочу я стать таким родным,\nНо ты разбила все сомненья.\nТы оскорбила мой покой,\nМне было больно и обидно.\nИ стал я для себя чужой.\nНо я ни в чём не виноват,\nЛишь в том, «на ценник я не глянул».\nИ ты за всё прости меня.\nЯ просто... Счастья и покоя.\nХочу и больше ничего.\nИ я хочу быть лишь с тобою...\nИ вместе будет нам легко.\nЯ понимаю... Это рано.\nНо я такой, какой я есть.\nИ дальше — просто...\nЖду ответа. И я приму любой ответ.", "lineCount": 44}, {"id": "ne-lyubov-ne-poterya", "title": "Не любовь, не потеря", "category": "Философское", "excerpt": "Я иногда не знаю, как назвать\nТо, что во мне живёт и не даёт дышать.\nНе боль, не страх, не пустота,\nА что-то между — тише, чем слова.", "fullText": "Я иногда не знаю, как назвать\nТо, что во мне живёт и не даёт дышать.\nНе боль, не страх, не пустота,\nА что-то между — тише, чем слова.\nЯ столько раз пытался всё понять,\nНо чем сильней держу, тем легче потерять.\nИ только ночь без лишних слов\nМне оставляет право на любовь.\nНе любовь, не потеря,\nНе моё, не твоё.\nЭто жизнь между дверей,\nГде ещё не светло.\nНе сломай, не удержи,\nЯ всё это пройду.\nЕсли это не конец —\nЗначит, я дойду.\nВсё проходит, всё остаётся,\nЧто-то ломается, что-то срастается.\nТо, что ушло, не всегда забирает с собой\nТо, что делает нас настоящими в этой борьбе.", "lineCount": 20}, {"id": "tvoi-lyod", "title": "Твой лёд", "category": "Близость и тепло", "excerpt": "Я растоплю твоё сердце любовью,\nУкутаю в мягкость тепла и заботы.\nВсе те, кто обидел тебя невольно,\nПомеркнут в глазах твоих карего цвета.", "fullText": "Я растоплю твоё сердце любовью,\nУкутаю в мягкость тепла и заботы.\nВсе те, кто обидел тебя невольно,\nПомеркнут в глазах твоих карего цвета.\n\nИ время замедлит свой бег бесконечный,\nКогда наши души сольются в одно.\nЗабудется боль, что терзала беспечно,\nОстанется только тепло и добро.\n\nЯ буду с тобою в часы утомленья,\nКогда тишина обнимает двоих.\nИ имя твоё я шепчу без сомненья,\nКак свет негасимый в душе у двоих.\n\nПусть ветер уносит тревоги и слёзы,\nПусть ночь укрывает нас тёплым крылом.\nМы вместе пройдём через стужу и грозы,\nИ станет светлей всё, что было дождём.", "lineCount": 16}, {"id": "moi-pravila", "title": "Мои правила", "category": "Философское", "excerpt": "Моя игра,\nМои мечты,\nМои права —\nИ в них не ты.", "fullText": "Моя игра,\nМои мечты,\nМои права —\nИ в них не ты.\n\nНе лезь в мой вайб,\nНе правь мой ход.\nЯ сам веду\nСебя вперёд.\n\nНе смей мешать,\nНе смей стоять\nНа том пути,\nЧто выбрал я.\n\nИди своей\nДорогой прочь.\nНе нужно мне\nТебе «помочь?»", "lineCount": 16}, {"id": "slabost", "title": "Слабость", "category": "Разлука и память", "excerpt": "Она — моя слабость, мой тайный порок.\nОна — мой желанный и сладкий урок.\nОна — моя гавань, мой свет, маяка,\nТы — счастье моё и родная земля.", "fullText": "Она — моя слабость, мой тайный порок.\nОна — мой желанный и сладкий урок.\nОна — моя гавань, мой свет, маяка,\nТы — счастье моё и родная земля.\n\nЯ тихо заберу любовь,\nВедь ты её не ценишь.\nНо знай: не воспылает вновь\nТо чувство, что зимою греет.\n\nЯ тихо уйду в тишину, где любовь\nНикто не теряет, а лишь бережёт.\nОставлю тебя. Беспокоить не буду.\n«Прощай, и прости» — лишь тебе я скажу.", "lineCount": 12}, {"id": "poprobuy-ponyat", "title": "Попробуй понять", "category": "Близость и тепло", "excerpt": "В сети не в сети.\nЯ попал в твои сети.\nОбворожила.\nЛюбовь окружила.", "fullText": "В сети не в сети.\nЯ попал в твои сети.\nОбворожила.\nЛюбовь окружила.\n\nБудем не будем,\nВместе не в месте.\nЛюбим, не любим?\nВсё же мы вместе.\n\nСветит не светит,\nГреет не греет.\nВерит не верит,\nНадежду лелеет.\n\nЗнаем не знаем,\nЖдём мы не ждём.\nЛюбим не любим,\nВместе вдвоём.\n\nВ сети не в сети.\nЯ попал в твои сети.\nОбворожила.\nЛюбовь окружила.\n\nЕсли рядом —\nСвет и счастье.\nА не рядом —\nНет мне счастья.", "lineCount": 24}, {"id": "chuvstva", "title": "Чувства", "category": "Разлука и память", "excerpt": "Я люблю тишину,\nЯ живу в пустоте.\nБольше я не желаю\nВспоминать о тебе.", "fullText": "Я люблю тишину,\nЯ живу в пустоте.\nБольше я не желаю\nВспоминать о тебе.\n\nВедь люблю я так сильно...\nСердце рвётся на части.\nКаждый вечер один\nОстаюсь в своей страсти.\n\nВедь люблю я так сильно...\nБоль внутри не проходит.\nКаждый вечер один.\nИ забыть не выходит.\n\nТвои тени повсюду,\nИ слова в голове.\nНо я больше не буду\nВозвращаться к тебе.\n\nПусть гремит этот город,\nПусть срывает мой сон.\nЯ смеюсь через силу,\nЯ теряю контроль.\n\nВсё, я больше не твой!\nВсё, я больше не жду!\nРастворяюсь в ночи,\nИсчезаю в дыму!\n\nБьётся сердце внутри,\nНо я больше не сдамся.\nЭта боль, отпусти...\nЯ пытаюсь подняться!\n\nЯ люблю тишину,\nНо внутри всё кричит.\nНо душа ещё помнит,\nТолько сердце молчит!\n\nБольше ты не зови...\nУхожу в этот свет...\nТам, где нет твоих глаз,\nГде тебя больше нет.\n\nЯ собрал свои мысли\nПо осколкам в ночи.\nИ все сильные чувства\nЯ оставил внутри.\n\nТы была моим небом\nИ болью моей.\nНо теперь я свободен,\nИ мне стало теплей.\n\nВсё, я больше не твой!\nВсё, я больше не жду!\nРастворяюсь в ночи,\nИсчезаю в дыму!\n\nБьётся сердце внутри,\nНо я больше не сдамся.\nЭта боль, отпусти.\nЯ пытаюсь подняться!\n\nЯ люблю тишину,\nНо внутри всё кричит.\nНо душа ещё помнит,\nТолько сердце молчит!\n\nВдруг однажды ты ночью\nУслышишь мой голос...\nЭто просто любовь,\nЧто осталась лишь болью.\nИ она растворится\nВ тёмном свете ночи.", "lineCount": 62}, {"id": "rassuzhdeniya", "title": "Рассуждения", "category": "Философское", "excerpt": "Над городом — тусклый, свинцовый покров,\nТуман расползается, словно тоска.\nЗдесь каждый второй ждёт и знает: готов\nШагнуть за порог, в ледяные века.", "fullText": "Над городом — тусклый, свинцовый покров,\nТуман расползается, словно тоска.\nЗдесь каждый второй ждёт и знает: готов\nШагнуть за порог, в ледяные века.\n\nПо улицам бродят безмолвные тени,\nИх лица — как маски, застывшие в льду.\nОни не кричат, не зовут, не молятся,\nОни лишь скользят по чужому бреду.\n\nТам, где фонари гаснут, будто в испуге,\nЛежит тишина — тяжела, как гранит.\nСмерть ходит меж нами, не зная досуга,\nИ время, песок, как сквозь пальцы летит.\n\nО, жизнь — это миг, что сгорает мгновенно,\nКак спичка во тьме, на секунду рассвет.\nЗачем же мы тратим на склоки и сцены,\nНа злобу, что жжёт, оставляя нам след?\n\nЗачем разжигать в груди угли вражды,\nКогда впереди — только холод и мрак?\nВедь дни утекают, как талые воды,\nОднажды поймёшь — не вернёшь всё назад.\n\nЛюбовь — редкий дар, что даётся не многим,\nОна — как звезда в непроглядной ночи.\nНе все её встретят средь улиц убогих,\nНе все разглядят в этой серой тиши.\n\nИ кто-то пройдёт, не заметив сиянья,\nИ кто-то растопчет, не зная цены.\nА кто-то поймёт, что в мгновенье — спасенье,\nЧто в нежности — сила, что выше войны.\n\nЦени каждый миг, пока сердце стучит,\nПока ещё чувствуешь холод и жар.\nПусть память о боли тебя не страшит:\nОни потеряли свой собственный дар.\n\nНе трать свои дни на пустые раздоры,\nНа злобу, что жжёт, как крапива в груди.\nМы все здесь гостями, мы все здесь актёры,\nИ занавес близко — он там, впереди.\n\nА в самом углу, где покойницкий мох,\nСидит старикан с бородой из тумана.\nОн помнит: он жил, он любил, он не сдох,\nОн знает, как пахнут в апреле бурьяны.\n\nОн шепчет сквозь зубы, гнилые на треть:\n«Любовь — это гостья, что раз лишь приходит.\nЕё не купить, не украсть, не стереть,\nОна как свеча на холодном восходе».\n\nИ мёртвые слушают, в землю вростая,\nИ каждый припомнил — была ли своя?\nКого-то сгубила гордыня пустая,\nКого-то — корысть, словно злая змея.\n\nКто жил без любви — тот лежит, не воскреснет,\nТот гнилью исходит в сырой тишине.\nА кто полюбил — даже в тлене воскреснет,\nОн светит звездою в могильном огне.\n\nТак слушай, прохожий, пока ещё слышишь,\nПока твоё сердце стучит в унисон:\nЖиви, чтоб любить, — только этим и дышишь,\nА всё остальное — лишь временный сон.\n\nВ могиле не вспомнят: ты беден, богат ли,\nВ могиле не спросят: ты зол или свят.\nТам спросят одно лишь, под стук капель в граде:\nТы жил? Ты любил? Или прожил зазря?", "lineCount": 60}, {"id": "mara-i-morok", "title": "Мара и Морок", "category": "Философское", "excerpt": "Над миром тень легла, как саван ледяной,\nЗатих далёкий крик, рассеялся покой.\nЗдесь смерть — не тишина, не вечный, тихий сон,\nА бой, что длится век, средь рун и пыли времён.", "fullText": "Над миром тень легла, как саван ледяной,\nЗатих далёкий крик, рассеялся покой.\nЗдесь смерть — не тишина, не вечный, тихий сон,\nА бой, что длится век, средь рун и пыли времён.\n\nМара идёт вперёд, алый плащ — как кровь,\nВ её глазах — огонь и древняя любовь,\nИ вместе с ней скользит, скрываясь в пелене,\nМорок — сын теней, хранитель в тишине.\n\nИх судьбы сплетены в узор из тьмы и льда,\nИм не сбежать вовек, не скрыться никогда.\nДва голоса звучат в безмолвии ночном:\nОдин зовёт на свет, другой — в забытый сон.\n\nПусть рушатся миры, пусть гаснут все огни,\nОни сквозь боль и мрак продолжат путь одни.\nСквозь шёпот мёртвых душ и скрежет старых врат\nОни хранят секрет, что время не вернёт назад.\n\nНе трать свои дни на пустые раздоры,\nЛови каждый вдох, каждый луч, каждый звук.\nВедь жизнь — это танец с красивым узором,\nКогда влюблены все прекрасно вокруг.\n\nТак пусть же любовь станет компасом верным,\nПусть свет её греет в неведомой мгле.\nМы здесь лишь на миг — такой хрупкий, безмерный,\nЛюбовь — это дар нам на бренной земле.", "lineCount": 24}, {"id": "ya-semya", "title": "Я", "category": "Разлука и память", "excerpt": "Я так хотел, чтоб всё сложилось, исправилось и изменилось.\nНо ты не слышала меня.\nПрости, мы больше не семья.\nЯ так хотел быть с вами вместе.", "fullText": "Я так хотел, чтоб всё сложилось, исправилось и изменилось.\nНо ты не слышала меня.\nПрости, мы больше не семья.\nЯ так хотел быть с вами вместе.\nЯ так хотел лишь вами жить.\nХотел для вас я всё исправить.\nНо не способна ты любить...\nМеня...\n\nЯ собирал нас по кускам,\nПо осколкам, по крупицам.\nНо ты смотрела в никуда,\nУстав бороться с тем, что снится.\n\nЯ задыхался в тишине,\nГде раньше был наш общий воздух.\nТы не боролась за меня,\nА я боролся — было поздно.\n\nЯ столько раз себе давал\nНадежду, шанс и оправданье.\nНо ты не слышала меня —\nИ в этом всё, и в этом рана.\n\nТеперь иду один во тьму,\nГде дети спят, не зная боли.\nЯ так хотел сберечь семью,\nНо ты сломала всё... Довольно.", "lineCount": 24}, {"id": "tanya", "title": "Таня", "category": "Близость и тепло", "excerpt": "Ты прекрасна, ты чудесна,\nТы добра и весела.\nТы как в сказке та принцесса,\nЧто всё рыцаря ждала.", "fullText": "Ты прекрасна, ты чудесна,\nТы добра и весела.\nТы как в сказке та принцесса,\nЧто всё рыцаря ждала.\n\nВзгляд лучистый, словно солнце,\nСмех звенит, как ручейки.\nВ сердце — доброе оконце,\nГде цветут твои мечты.\n\nПтицы песни распевают,\nРозы пышно расцветают.\nВсе вокруг тебя встречают,\nДобротой благословляют.\n\nРыцарь близко — он идёт,\nСквозь леса, через восход.\nСердце верное найдёт,\nСчастье в дом к вам принесёт.\n\nКонь ступил на край долины,\nШлем блестит в лучах зари.\nЗнает рыцарь: там, у ивы,\nТа, что в сердце до зари.\n\nОн подарит ей колечко,\nСловно утренняя роса.\nБудет жизнь, как в доброй сказке,\nСветлой, радостной, прекрасной.\n\nВместе встретят сотни вёсен,\nЗвёздных ночей, ярких дней.\nИх любовь, как дуб могучий,\nСтанет крепче и сильней.", "lineCount": 28}, {"id": "nastroenie", "title": "Настроение", "category": "Философское", "excerpt": "Мы спим и видим сны.\nВо снах — на хорошо.\nНу а когда проснёмся —\nМы видим лишь дерьмо.", "fullText": "Мы спим и видим сны.\nВо снах — на хорошо.\nНу а когда проснёмся —\nМы видим лишь дерьмо.\n\nПредательство и ложь.\nОбман и подхалимство.\nИ как же тяжело\nНам оставаться честным.", "lineCount": 8}, {"id": "vsyo-budet", "title": "Всё будет", "category": "Близость и тепло", "excerpt": "Я уверен — всё получится.\nЯ уверен, что всё будет.\nБольше я не буду мучаться.\nВедь с тобою я забуду...", "fullText": "Я уверен — всё получится.\nЯ уверен, что всё будет.\nБольше я не буду мучаться.\nВедь с тобою я забуду...\n\nВсе тревоги и сомнения,\nВсю тоску и эту боль.\nТы моё успокоение,\nТы мой свет, моя любовь.\n\nЯ уверен — всё наладится,\nПо местам всё встанет вновь.\nСердце больше не изранится,\nЕсли рядом есть любовь.\n\nЯ уверен, что мы справимся\nЧерез холод и дожди.\nМы с тобой уже не сломимся,\nТолько ты меня дождись.\n\nПусть за окнами качается\nНеспокойная весна,\nНо во мне уже рождается\nТишина и глубина.\n\nТам, где раньше были трещины,\nГде жила одна зима,\nТы оставила мне вечное —\nСвет, в котором нету дна.\n\nЯ дышу тобой, как воздухом,\nИ уже не страшно плыть.\nДаже если будет сложно нам,\nЯ сумею всё пройти.\n\nПотому что в каждом шорохе,\nВ каждом отблеске огня\nЕсть тепло, что было дорого\nИ теперь хранит меня.\n\nСлишком долго шёл по краю я,\nСлишком много в сердце нёс.\nБыло всё — и боль случайная,\nИ усталость, и вопрос.\n\nПочему так часто прошлое\nВозвращается в ночи,\nПочему всё невозможное\nТак настойчиво стучит.\n\nНо с тобой во мне меняется\nДаже то, что не сломать:\nТам, где мрак не расступается,\nНачинает свет вставать.\n\nИ уже не так пугаюсь я\nНи разлуки, ни грозы.\nЯ учусь опять не прятаться,\nВ моём сердце только ты.\n\nЕсли жизни испытания,\nЕсли мир пойдёт стеной,\nЯ хочу не просто выстоять —\nЯ хочу идти с тобой.\n\nНе от боли убегая,\nНе спасаясь, не моля,\nА всем сердцем выбираю я.", "lineCount": 55}, {"id": "boyus", "title": "Боюсь", "category": "Близость и тепло", "excerpt": "Я так боюсь, что ты уйдёшь.\nЯ не хочу тебя терять.\nЯ так боюсь тебя оставить.\nВедь я так жду — придёшь опять.", "fullText": "Я так боюсь, что ты уйдёшь.\nЯ не хочу тебя терять.\nЯ так боюсь тебя оставить.\nВедь я так жду — придёшь опять.\n\nЯ нашу встречу ожидаю.\nЯ сильно очень её жду.\nЯ о тебе одной мечтаю.\nИ лишь к тебе я вновь приду.\n\nМы познакомились случайно.\nНе просто нас свела судьба.\nИ я боюсь, что я нечаянно\nОбижу — и тогда беда.", "lineCount": 12}, {"id": "ustal", "title": "Устал", "category": "Разлука и память", "excerpt": "Я так устал хорошим быть.\nДля всех хорошим я не буду.\nХочу, что было, позабыть.\nВсё! Дальше я один жить буду.", "fullText": "Я так устал хорошим быть.\nДля всех хорошим я не буду.\nХочу, что было, позабыть.\nВсё! Дальше я один жить буду.\n\nУстал доказывать, любить.\nУстал я быть тебе игрушкой.\nВсё вместе нам уже не быть.\nЯ больше не твоя подушка,\n\nВ которой ты топила слёзы\nИ боли, ненависть, любя.\nВ душе остались лишь морозы.\nПрощай! Ты предала меня.", "lineCount": 12}];
+
+        // Состояние плеера
+        let filteredTracks = [...TRACKS];
+        let activeTrackLang = 'ALL';
+        let activeTrackId = TRACKS[0] ? TRACKS[0].id : null;
+
+        // Состояние поэзии
+        let filteredPoems = [...POEMS];
+        let activePoemCat = 'ALL';
+        let activePoemId = null;
+        let poemFontSizeRem = 1.4;
+
+        let toastTimer = null;
+
+        // Элементы DOM
+        const mainAudio = document.getElementById('mainAudio');
+        const deckIndex = document.getElementById('deckIndex');
+        const deckLang = document.getElementById('deckLang');
+        const deckStatus = document.getElementById('deckStatus');
+        const deckTitle = document.getElementById('deckTitle');
+        const deckDriveLink = document.getElementById('deckDriveLink');
+        const playToggleBtn = document.getElementById('playToggleBtn');
+        const prevTrackBtn = document.getElementById('prevTrackBtn');
+        const nextTrackBtn = document.getElementById('nextTrackBtn');
+        const trackSearch = document.getElementById('trackSearch');
+        const trackLangFilters = document.getElementById('trackLangFilters');
+        const tracksGrid = document.getElementById('tracksGrid');
+
+        const poemSearch = document.getElementById('poemSearch');
+        const poemCatFilters = document.getElementById('poemCatFilters');
+        const poemsGrid = document.getElementById('poemsGrid');
+        const poemModal = document.getElementById('poemModal');
+        const poemModalTitle = document.getElementById('poemModalTitle');
+        const poemModalAuthor = document.getElementById('poemModalAuthor');
+        const poemModalBody = document.getElementById('poemModalBody');
+        const poemModalPos = document.getElementById('poemModalPos');
+        const poemModalScroll = document.getElementById('poemModalScroll');
+        const copyPoemBtn = document.getElementById('copyPoemBtn');
+        const prevPoemBtn = document.getElementById('prevPoemBtn');
+        const nextPoemBtn = document.getElementById('nextPoemBtn');
+        const fontMinusBtn = document.getElementById('fontMinusBtn');
+        const fontPlusBtn = document.getElementById('fontPlusBtn');
+
+        // Динамический год в футере
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function pad2(n) {
+            return String(n).padStart(2, '0');
+        }
+
+        // --- МУЗЫКА ---
+        function getCurrentTrack() {
+            return TRACKS.find(t => t.id === activeTrackId) || filteredTracks[0] || TRACKS[0];
+        }
+
+        function updateDeckUI() {
+            const track = getCurrentTrack();
+            if (!track) return;
+            const idxInAll = TRACKS.findIndex(t => t.id === track.id);
+            deckIndex.textContent = `${pad2(idxInAll + 1)} / ${TRACKS.length}`;
+            deckLang.textContent = track.lang;
+            deckTitle.textContent = track.title;
+            deckDriveLink.href = track.driveUrl;
+
+            const isPlaying = !mainAudio.paused && mainAudio.src && !mainAudio.ended;
+            playToggleBtn.textContent = isPlaying ? '❚❚ Пауза' : '▶ Слушать';
+            deckStatus.textContent = isPlaying
+                ? 'Сейчас играет'
+                : 'Нажми Play на плеере или выбери трек из списка';
+        }
+
+        function selectTrack(trackId, autoPlay = true) {
+            const track = TRACKS.find(t => t.id === trackId);
+            if (!track) return;
+            const changed = activeTrackId !== trackId || mainAudio.src !== track.audioUrl;
+            activeTrackId = track.id;
+            if (changed) {
+                mainAudio.src = track.audioUrl;
+                mainAudio.load();
+            }
+            updateDeckUI();
+            renderTracksGrid();
+
+            if (autoPlay) {
+                const playPromise = mainAudio.play();
+                if (playPromise && typeof playPromise.catch === 'function') {
+                    playPromise.catch(() => {
+                        deckStatus.textContent = 'Нажми кнопку Play на плеере или открой трек в Google Drive';
+                        showToast('Если плеер не запустился в браузере, нажми «Открыть в Google Drive ↗»');
+                    });
+                }
+            }
+        }
+
+        function stepTrack(delta) {
+            const pool = filteredTracks.length ? filteredTracks : TRACKS;
+            const curPos = pool.findIndex(t => t.id === activeTrackId);
+            const nextPos = curPos === -1 ? 0 : (curPos + delta + pool.length) % pool.length;
+            selectTrack(pool[nextPos].id, true);
+        }
+
+        function buildTrackLangFilters() {
+            const counts = { ALL: TRACKS.length };
+            TRACKS.forEach(t => { counts[t.lang] = (counts[t.lang] || 0) + 1; });
+            const order = ['ALL', 'RU', 'EN', 'ES'].filter(k => counts[k]);
+            trackLangFilters.innerHTML = '';
+            order.forEach(lang => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'filter-pill pink' + (activeTrackLang === lang ? ' active' : '');
+                btn.textContent = lang === 'ALL' ? `Все (${counts.ALL})` : `${lang} (${counts[lang]})`;
+                btn.addEventListener('click', () => {
+                    activeTrackLang = lang;
+                    applyTrackFilters();
+                    buildTrackLangFilters();
+                });
+                trackLangFilters.appendChild(btn);
+            });
+        }
+
+        function applyTrackFilters() {
+            const q = trackSearch.value.trim().toLowerCase();
+            filteredTracks = TRACKS.filter(t => {
+                const matchLang = activeTrackLang === 'ALL' || t.lang === activeTrackLang;
+                const matchQuery = !q || t.title.toLowerCase().includes(q);
+                return matchLang && matchQuery;
+            });
+            renderTracksGrid();
+        }
+
+        function renderTracksGrid() {
+            tracksGrid.innerHTML = '';
+            if (!filteredTracks.length) {
+                const empty = document.createElement('div');
+                empty.className = 'glass empty-state';
+                empty.textContent = 'По этому запросу треки не найдены.';
+                tracksGrid.appendChild(empty);
+                return;
+            }
+
+            filteredTracks.forEach(track => {
+                const globalIndex = TRACKS.findIndex(t => t.id === track.id) + 1;
+                const isCurrent = track.id === activeTrackId;
+                const isPlaying = isCurrent && !mainAudio.paused && !mainAudio.ended;
+
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'glass glass-hover track-item' + (isCurrent ? ' playing' : '');
+                card.setAttribute('aria-label', `Слушать трек ${track.title}`);
+
+                const icon = document.createElement('span');
+                icon.className = 'track-play-btn';
+                icon.textContent = isPlaying ? '❚❚' : '▶';
+
+                const info = document.createElement('span');
+                info.className = 'track-info';
+
+                const name = document.createElement('span');
+                name.className = 'track-name';
+                name.style.display = 'block';
+                name.textContent = track.title;
+
+                const sub = document.createElement('span');
+                sub.className = 'track-sub';
+                sub.style.display = 'block';
+                sub.textContent = isPlaying
+                    ? `Трек ${pad2(globalIndex)} · Сейчас играет`
+                    : `Трек ${pad2(globalIndex)} · Google Drive`;
+
+                info.appendChild(name);
+                info.appendChild(sub);
+
+                const lang = document.createElement('span');
+                lang.className = 'lang-tag';
+                lang.textContent = track.lang;
+
+                card.appendChild(icon);
+                card.appendChild(info);
+                card.appendChild(lang);
+
+                card.addEventListener('click', () => {
+                    if (isCurrent && !mainAudio.paused) {
+                        mainAudio.pause();
+                    } else {
+                        selectTrack(track.id, true);
+                    }
+                });
+
+                tracksGrid.appendChild(card);
+            });
+        }
+
+        playToggleBtn.addEventListener('click', () => {
+            const track = getCurrentTrack();
+            if (!track) return;
+            if (!mainAudio.src || mainAudio.src !== track.audioUrl) {
+                selectTrack(track.id, true);
+                return;
+            }
+            if (mainAudio.paused) {
+                mainAudio.play().catch(() => {
+                    showToast('Нажми Play на полосе плеера или открой трек в Google Drive');
+                });
+            } else {
+                mainAudio.pause();
+            }
+        });
+
+        prevTrackBtn.addEventListener('click', () => stepTrack(-1));
+        nextTrackBtn.addEventListener('click', () => stepTrack(1));
+        trackSearch.addEventListener('input', applyTrackFilters);
+
+        mainAudio.addEventListener('play', () => {
+            updateDeckUI();
+            renderTracksGrid();
+        });
+        mainAudio.addEventListener('pause', () => {
+            updateDeckUI();
+            renderTracksGrid();
+        });
+        mainAudio.addEventListener('ended', () => {
+            stepTrack(1);
+        });
+        mainAudio.addEventListener('error', () => {
+            deckStatus.textContent = 'Не удалось загрузить аудио напрямую — используй «Открыть в Google Drive ↗»';
+        });
+
+        buildTrackLangFilters();
+        selectTrack(activeTrackId, false);
+
+        // --- ПОЭЗИЯ ---
+        function buildPoemCatFilters() {
+            const counts = { ALL: POEMS.length };
+            POEMS.forEach(p => { counts[p.category] = (counts[p.category] || 0) + 1; });
+            const cats = ['ALL', ...Object.keys(counts).filter(k => k !== 'ALL').sort((a, b) => counts[b] - counts[a])];
+            poemCatFilters.innerHTML = '';
+            cats.forEach(cat => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'filter-pill' + (activePoemCat === cat ? ' active' : '');
+                btn.textContent = cat === 'ALL' ? `Все (${counts.ALL})` : `${cat} (${counts[cat]})`;
+                btn.addEventListener('click', () => {
+                    activePoemCat = cat;
+                    applyPoemFilters();
+                    buildPoemCatFilters();
+                });
+                poemCatFilters.appendChild(btn);
+            });
+        }
+
+        function applyPoemFilters() {
+            const q = poemSearch.value.trim().toLowerCase();
+            filteredPoems = POEMS.filter(p => {
+                const matchCat = activePoemCat === 'ALL' || p.category === activePoemCat;
+                const matchQuery = !q || p.title.toLowerCase().includes(q) || p.fullText.toLowerCase().includes(q);
+                return matchCat && matchQuery;
+            });
+            renderPoemsGrid();
+        }
+
+        function renderPoemsGrid() {
+            poemsGrid.innerHTML = '';
+            if (!filteredPoems.length) {
+                const empty = document.createElement('div');
+                empty.className = 'glass empty-state';
+                empty.textContent = 'Стихотворения по этому запросу не найдены.';
+                poemsGrid.appendChild(empty);
+                return;
+            }
+
+            filteredPoems.forEach(poem => {
+                const card = document.createElement('article');
+                card.className = 'glass glass-hover poem-card';
+                card.setAttribute('role', 'button');
+                card.setAttribute('tabindex', '0');
+
+                const head = document.createElement('div');
+                head.className = 'poem-card-head';
+
+                const title = document.createElement('h3');
+                title.className = 'serif poem-title';
+                title.textContent = poem.title;
+
+                const cat = document.createElement('span');
+                cat.className = 'poem-cat';
+                cat.textContent = poem.category;
+
+                head.appendChild(title);
+                head.appendChild(cat);
+
+                const excerpt = document.createElement('p');
+                excerpt.className = 'serif poem-excerpt';
+                excerpt.textContent = poem.excerpt;
+
+                const foot = document.createElement('div');
+                foot.className = 'poem-card-foot';
+
+                const cta = document.createElement('span');
+                cta.className = 'poem-cta';
+                cta.innerHTML = 'Читать полностью <span aria-hidden="true">→</span>';
+
+                const lines = document.createElement('span');
+                lines.className = 'poem-lines-count';
+                lines.textContent = `${poem.lineCount} стр.`;
+
+                foot.appendChild(cta);
+                foot.appendChild(lines);
+
+                card.appendChild(head);
+                card.appendChild(excerpt);
+                card.appendChild(foot);
+
+                card.addEventListener('click', () => openPoem(poem.id));
+                card.addEventListener('keydown', (event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        openPoem(poem.id);
+                    }
+                });
+
+                poemsGrid.appendChild(card);
+            });
+        }
+
+        poemSearch.addEventListener('input', applyPoemFilters);
+        buildPoemCatFilters();
+        renderPoemsGrid();
+
+        function openPoem(id) {
+            const poem = POEMS.find(p => p.id === id);
+            if (!poem) return;
+            activePoemId = id;
+            poemModalTitle.textContent = poem.title;
+            poemModalAuthor.textContent = `${poem.category} · XAZINOFF — Михаил Зиновкин`;
+            poemModalBody.textContent = poem.fullText;
+            copyPoemBtn.textContent = 'Скопировать текст';
+
+            const pool = filteredPoems.some(p => p.id === id) ? filteredPoems : POEMS;
+            const idx = pool.findIndex(p => p.id === id);
+            poemModalPos.textContent = `${idx + 1} / ${pool.length}`;
+
+            poemModalScroll.scrollTop = 0;
+            poemModal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function stepPoem(delta) {
+            const pool = filteredPoems.length ? filteredPoems : POEMS;
+            const idx = pool.findIndex(p => p.id === activePoemId);
+            const nextIdx = idx === -1 ? 0 : (idx + delta + pool.length) % pool.length;
+            openPoem(pool[nextIdx].id);
+        }
+
+        function closePoem() {
+            poemModal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function handleBackdropClick(event) {
+            if (event.target === poemModal) closePoem();
+        }
+
+        prevPoemBtn.addEventListener('click', () => stepPoem(-1));
+        nextPoemBtn.addEventListener('click', () => stepPoem(1));
+
+        fontMinusBtn.addEventListener('click', () => {
+            poemFontSizeRem = Math.max(1.05, +(poemFontSizeRem - 0.12).toFixed(2));
+            document.documentElement.style.setProperty('--poem-font-size', poemFontSizeRem + 'rem');
+        });
+        fontPlusBtn.addEventListener('click', () => {
+            poemFontSizeRem = Math.min(1.95, +(poemFontSizeRem + 0.12).toFixed(2));
+            document.documentElement.style.setProperty('--poem-font-size', poemFontSizeRem + 'rem');
+        });
+
+        // Надёжное копирование с fallback
+        function copyText(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                return navigator.clipboard.writeText(text);
+            }
+            return new Promise((resolve, reject) => {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.focus();
+                textarea.select();
+                try {
+                    document.execCommand('copy') ? resolve() : reject(new Error('Copy failed'));
+                } catch (err) {
+                    reject(err);
+                } finally {
+                    document.body.removeChild(textarea);
+                }
+            });
+        }
+
+        function copyActivePoem() {
+            const poem = POEMS.find(p => p.id === activePoemId);
+            if (!poem) return;
+            const text = `${poem.title}\n\n${poem.fullText}\n\n— XAZINOFF · Михаил Зиновкин`;
+            copyText(text).then(() => {
+                copyPoemBtn.textContent = 'Скопировано ✓';
+                showToast('Стихотворение скопировано в буфер обмена');
+            }).catch(() => {
+                showToast('Не удалось скопировать — попробуй выделить текст вручную');
+            });
+        }
+
+        // --- НАВИГАЦИЯ И МОБИЛЬНОЕ МЕНЮ ---
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIconOpen = document.getElementById('menuIconOpen');
+        const menuIconClose = document.getElementById('menuIconClose');
+
+        function setMenuState(isOpen) {
+            mobileMenu.classList.toggle('open', isOpen);
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
+            menuToggle.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+            menuIconOpen.style.display = isOpen ? 'none' : 'block';
+            menuIconClose.style.display = isOpen ? 'block' : 'none';
+        }
+
+        menuToggle.addEventListener('click', () => {
+            setMenuState(!mobileMenu.classList.contains('open'));
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => setMenuState(false));
+        });
+
+        document.addEventListener('click', (event) => {
+            if (mobileMenu.classList.contains('open') && !event.target.closest('.navbar')) {
+                setMenuState(false);
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                if (poemModal.classList.contains('open')) closePoem();
+                if (mobileMenu.classList.contains('open')) setMenuState(false);
+            } else if (poemModal.classList.contains('open')) {
+                if (event.key === 'ArrowLeft') stepPoem(-1);
+                if (event.key === 'ArrowRight') stepPoem(1);
+            }
+        });
+
+        const navLinks = document.querySelectorAll('.nav-links a, .mobile-menu-list a');
+        const sections = document.querySelectorAll('header[id], main section[id]');
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+                        });
+                    }
+                });
+            }, { rootMargin: '-35% 0px -55% 0px' });
+            sections.forEach(section => observer.observe(section));
+        }
+
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            backToTop.classList.toggle('visible', window.scrollY > 500);
+        }, { passive: true });
+
+        // --- ФОРМА КОНТАКТОВ ---
+        function selectTopic(topic) {
+            const select = document.getElementById('topicSelect');
+            if (select) select.value = topic;
+        }
+
+        function requestCurrentTrack() {
+            const track = getCurrentTrack();
+            selectTopic('Отзыв слушателя');
+            const messageField = document.getElementById('messageInput');
+            if (track && messageField && !messageField.value.trim()) {
+                messageField.value = `Привет! Послушал трек «${track.title}» — `;
+            }
+        }
+
+        function getMessageText() {
+            const contact = document.getElementById('contactInput').value.trim() || 'Гость';
+            const topic = document.getElementById('topicSelect').value;
+            const message = document.getElementById('messageInput').value.trim();
+            return {
+                valid: Boolean(message),
+                topic,
+                text: `Привет! Меня зовут ${contact}.\nТема: ${topic}\n\n${message || 'Без сообщения'}`
+            };
+        }
+
+        function copyMessage() {
+            const payload = getMessageText();
+            if (!payload.valid) {
+                document.getElementById('messageInput').focus();
+                showToast('Напиши короткое сообщение перед копированием');
+                return;
+            }
+            copyText(payload.text).then(() => {
+                showToast('Сообщение скопировано! Можно вставить в Telegram.');
+            }).catch(() => {
+                showToast('Не удалось скопировать. Проверь разрешения браузера.');
+            });
+        }
+
+        function openMail() {
+            const payload = getMessageText();
+            if (!payload.valid) {
+                document.getElementById('messageInput').focus();
+                showToast('Напиши короткое сообщение перед отправкой');
+                return;
+            }
+            const subject = encodeURIComponent(payload.topic);
+            const body = encodeURIComponent(payload.text);
+            window.location.href = `mailto:${AUTHOR_EMAIL}?subject=${subject}&body=${body}`;
+        }
+    </script>
+</body>
+</html>
